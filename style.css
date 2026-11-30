@@ -163,7 +163,19 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
   border-color: var(--border-color);
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote, dd, dl {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 html {
@@ -264,18 +276,18 @@ h1, h2, h3 {
 
 .surface-card {
   background-color: var(--bg-card);
-  border-color: var(--border-color);
+  border: 1px solid var(--border-color);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .stat-strip {
   background-color: var(--bg-card);
-  border-color: var(--border-color);
+  border: 1px solid var(--border-color);
 }
 
 .stat-pill {
   background-color: var(--bg-subtle);
-  border-color: var(--border-color);
+  border: 1px solid var(--border-color);
 }
 
 .text-muted { color: var(--text-muted); }
@@ -387,17 +399,17 @@ button {
 }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-  border: 1px solid transparent;
-  transition: background-color 0.12s ease, color 0.12s ease;
-}
-.btn-ghost:hover:not(:disabled) {
   background-color: var(--bg-subtle);
   color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
 }
 .btn-ghost:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -410,18 +422,20 @@ button {
 .select-input {
   background-color: var(--bg-card);
   color: var(--text-primary);
-  border-color: var(--border-strong);
+  border: 1px solid var(--border-strong);
+  min-block-size: 34px;
 }
 
 /* Minimalist Chapter Rows / Cards */
 .chapter-row {
   background-color: var(--bg-card);
-  border-color: var(--border-color);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .chapter-row:hover {
   border-color: var(--border-strong);
-  background-color: var(--bg-subtle);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .progress-track {
