@@ -1,0 +1,708 @@
+:root {
+  color-scheme: light dark;
+
+  /* Raw light & dark tokens */
+  --bg-page-light: #f8fafc;
+  --bg-page-dark: #0b1120;
+  --bg-card-light: #ffffff;
+  --bg-card-dark: #111827;
+  --bg-subtle-light: #f1f5f9;
+  --bg-subtle-dark: #1e293b;
+  --bg-hover-light: #e2e8f0;
+  --bg-hover-dark: #273549;
+
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #f1f5f9;
+  --text-muted-light: #475569;
+  --text-muted-dark: #94a3b8;
+
+  --border-light: #e2e8f0;
+  --border-dark: #263244;
+
+  --accent-light: #2563eb;
+  --accent-dark: #60a5fa;
+  --accent-hover-light: #1d4ed8;
+  --accent-hover-dark: #3b82f6;
+  --accent-soft-light: #eff6ff;
+  --accent-soft-dark: #172554;
+  --accent-text-on-solid-light: #ffffff;
+  --accent-text-on-solid-dark: #0b1120;
+
+  --success-light: #15803d;
+  --success-dark: #4ade80;
+  --success-bg-light: #f0fdf4;
+  --success-bg-dark: #052e16;
+
+  --danger-light: #b91c1c;
+  --danger-dark: #f87171;
+  --danger-bg-light: #fef2f2;
+  --danger-bg-dark: #450a0a;
+
+  --warning-light: #b45309;
+  --warning-dark: #fbbf24;
+  --warning-bg-light: #fffbeb;
+  --warning-bg-dark: #451a03;
+
+  --scrollbar-track-light: #f1f5f9;
+  --scrollbar-track-dark: #0f172a;
+  --scrollbar-thumb-light: #94a3b8;
+  --scrollbar-thumb-dark: #475569;
+
+  /* Default semantic tokens (Light) */
+  --bg-page: var(--bg-page-light);
+  --bg-card: var(--bg-card-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --bg-hover: var(--bg-hover-light);
+  --text-primary: var(--text-primary-light);
+  --text-muted: var(--text-muted-light);
+  --border-color: var(--border-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-soft: var(--accent-soft-light);
+  --accent-on-solid: var(--accent-text-on-solid-light);
+  --success: var(--success-light);
+  --success-bg: var(--success-bg-light);
+  --danger: var(--danger-light);
+  --danger-bg: var(--danger-bg-light);
+  --warning: var(--warning-light);
+  --warning-bg: var(--warning-bg-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+}
+
+/* Fallback for browsers without light-dark() when OS prefers dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: var(--bg-page-dark);
+    --bg-card: var(--bg-card-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --bg-hover: var(--bg-hover-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-color: var(--border-dark);
+    --accent: var(--accent-dark);
+    --accent-hover: var(--accent-hover-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --accent-on-solid: var(--accent-text-on-solid-dark);
+    --success: var(--success-dark);
+    --success-bg: var(--success-bg-dark);
+    --danger: var(--danger-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --warning: var(--warning-dark);
+    --warning-bg: var(--warning-bg-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+/* Map <meta name="color-scheme"> back to CSS color-scheme */
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: var(--bg-page-dark);
+  --bg-card: var(--bg-card-dark);
+  --bg-subtle: var(--bg-subtle-dark);
+  --bg-hover: var(--bg-hover-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-muted: var(--text-muted-dark);
+  --border-color: var(--border-dark);
+  --accent: var(--accent-dark);
+  --accent-hover: var(--accent-hover-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --accent-on-solid: var(--accent-text-on-solid-dark);
+  --success: var(--success-dark);
+  --success-bg: var(--success-bg-dark);
+  --danger: var(--danger-dark);
+  --danger-bg: var(--danger-bg-dark);
+  --warning: var(--warning-dark);
+  --warning-bg: var(--warning-bg-dark);
+  --scrollbar-track: var(--scrollbar-track-dark);
+  --scrollbar-thumb: var(--scrollbar-thumb-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Modern light-dark() enhancement */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-card: light-dark(var(--bg-card-light), var(--bg-card-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-color: light-dark(var(--border-light), var(--border-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --accent-on-solid: light-dark(var(--accent-text-on-solid-light), var(--accent-text-on-solid-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+    --success-bg: light-dark(var(--success-bg-light), var(--success-bg-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --warning: light-dark(var(--warning-light), var(--warning-dark));
+    --warning-bg: light-dark(var(--warning-bg-light), var(--warning-bg-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: var(--border-color);
+}
+
+html {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Visually hidden utility (accessible to screen readers) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-on-solid);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Focus indicators */
+:where(a:any-link, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Theme toggle dual-option visibility without JS dependency */
+.theme-option-light {
+  display: none;
+}
+.theme-option-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option-dark,
+:root[data-theme="dark"] .theme-option-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option-light,
+:root[data-theme="dark"] .theme-option-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-option-dark,
+:root[data-theme="light"] .theme-option-dark {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-option-light,
+:root[data-theme="light"] .theme-option-light {
+  display: none;
+}
+
+/* Surfaces & Typography Helpers */
+.site-header {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  backdrop-filter: blur(8px);
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.stat-pill {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.badge-accent {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.brand-btn {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.brand-badge {
+  background-color: var(--accent);
+  color: var(--accent-on-solid);
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  min-block-size: 36px;
+}
+
+.nav-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.nav-tab-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+.nav-tab-btn[aria-current="page"] {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.icon-btn {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+.icon-btn:hover {
+  background-color: var(--bg-hover);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-on-solid);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+
+.btn-outline {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+.btn-outline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.select-input {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+/* Chapter Cards */
+.chapter-card {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.chapter-card:hover {
+  border-color: var(--accent);
+}
+
+.progress-track {
+  background-color: var(--bg-subtle);
+}
+.progress-fill {
+  background-color: var(--accent);
+}
+
+/* Quiz Options */
+.option-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--border-color);
+  background-color: var(--bg-card);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  min-block-size: 44px;
+}
+
+.option-row:hover:not(.option-locked) {
+  border-color: var(--accent);
+  background-color: var(--bg-subtle);
+}
+
+.option-row.option-selected {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.option-row.option-correct {
+  border-color: var(--success);
+  background-color: var(--success-bg);
+}
+
+.option-row.option-wrong {
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+.option-row.option-missed {
+  border-color: var(--warning);
+  background-color: var(--warning-bg);
+}
+
+.option-row input[type="radio"],
+.option-row input[type="checkbox"] {
+  margin-top: 0.22rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.option-chip {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+}
+
+/* Question Navigator Tiles */
+.nav-tile {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.25rem;
+  min-block-size: 36px;
+  position: relative;
+}
+.nav-tile.is-answered,
+.nav-dot-answered {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.nav-tile.is-correct,
+.nav-dot-correct {
+  background-color: var(--success-bg);
+  border-color: var(--success);
+  color: var(--success);
+}
+.nav-tile.is-wrong,
+.nav-dot-wrong {
+  background-color: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.nav-tile.is-current,
+.nav-dot-current {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.nav-tile.is-bookmarked::after {
+  content: "★";
+  position: absolute;
+  top: -3px;
+  right: 2px;
+  font-size: 0.65rem;
+  color: var(--warning);
+}
+
+/* Explanation & Tables inside questions */
+.explanation-correct {
+  background-color: var(--success-bg);
+  border-color: var(--success);
+}
+.explanation-wrong {
+  background-color: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.quiz-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+  overflow-x: auto;
+  display: block;
+}
+.quiz-table th,
+.quiz-table td {
+  border: 1px solid var(--border-color);
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+}
+.quiz-table th {
+  background-color: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.question-body code,
+#q-explanation-text code {
+  background-color: var(--bg-subtle);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.9em;
+}
+
+.question-body pre {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0.5rem 0;
+}
+
+/* Setup Controls, Quick Count Pills & Toggle Switches */
+.setup-radio-card,
+.toggle-card {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.setup-radio-card:has(input:checked),
+.toggle-card:has(input:checked) {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.quick-count-btn {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.quick-count-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-subtle);
+}
+
+.quick-count-btn[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-on-solid);
+  border-color: var(--accent);
+}
+
+/* Native accessible toggle switch */
+.toggle-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.toggle-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 9999px;
+  background-color: var(--bg-card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.18s ease;
+}
+
+.toggle-switch:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle-switch:checked::before {
+  transform: translateX(1.22rem);
+}
+
+/* Question Diagram / Image Preview & Lightbox */
+.q-image-btn {
+  background-color: #ffffff;
+  border-color: var(--border-color);
+  max-width: min(100%, 540px);
+  padding: 0.5rem 0.5rem 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.q-image-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+}
+
+.q-image-preview {
+  max-height: 310px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+
+.q-image-caption {
+  color: #475569;
+  background-color: #f8fafc;
+  margin: 0.45rem -0.5rem 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.lightbox-stage {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+}
+
+.review-image-btn {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 0.65rem;
+  padding: 0.35rem;
+  max-width: min(100%, 360px);
+  display: inline-block;
+}
+
+.review-image-btn:hover {
+  border-color: var(--accent);
+}
+
+.review-image-btn img {
+  max-height: 190px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 0.4rem;
+}
+
+/* Native Modal Dialog rules */
+dialog {
+  color: var(--text-primary);
+  background-color: var(--bg-card);
+  margin: auto;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Fallback for older browsers without accent-color */
+@supports not (accent-color: auto) {
+  .option-row input[type="checkbox"],
+  .option-row input[type="radio"] {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+/* Fallback for scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  #q-navigator-grid::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  #q-navigator-grid::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  #q-navigator-grid::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* KaTeX overflow safety on narrow screens */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
