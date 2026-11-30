@@ -31,29 +31,26 @@
 
   <!-- Header -->
   <header class="site-header sticky top-0 z-30 border-b">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="brand-home-btn" type="button" class="brand-btn flex items-center gap-2.5 text-left rounded-lg px-2 py-1.5 -ml-2">
-          <span class="brand-badge flex items-center justify-center w-9 h-9 rounded-lg font-bold text-sm shrink-0" aria-hidden="true">AI</span>
-          <span class="min-w-0">
-            <span class="block font-bold text-sm sm:text-base truncate">Nhập môn Trí tuệ Nhân tạo</span>
-            <span class="block text-xs text-muted truncate">Ngân hàng 240 câu ôn tập (Ch. 1, 2A, 2B, 3, 4)</span>
-          </span>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="brand-home-btn" type="button" class="brand-btn flex items-center gap-2.5 text-left rounded-lg px-1.5 py-1 -ml-1.5">
+          <span class="brand-badge flex items-center justify-center w-7 h-7 rounded-md font-bold text-xs shrink-0" aria-hidden="true">AI</span>
+          <span class="font-semibold text-sm sm:text-[15px] tracking-tight truncate">Nhập môn Trí tuệ Nhân tạo</span>
         </button>
       </div>
 
-      <nav aria-label="Điều hướng chính" class="flex items-center gap-1.5 sm:gap-2">
-        <button type="button" data-nav="dashboard" class="nav-tab-btn px-3 py-2 rounded-lg text-sm font-medium">Tổng quan</button>
-        <button type="button" data-nav="exam-setup" class="nav-tab-btn px-3 py-2 rounded-lg text-sm font-medium">Thiết lập đề</button>
-        <button type="button" data-nav="stats" class="nav-tab-btn px-3 py-2 rounded-lg text-sm font-medium">Thống kê</button>
+      <nav aria-label="Điều hướng chính" class="flex items-center gap-1 sm:gap-1.5">
+        <button type="button" data-nav="dashboard" class="nav-tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium">Tổng quan</button>
+        <button type="button" data-nav="exam-setup" class="nav-tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium">Thiết lập đề</button>
+        <button type="button" data-nav="stats" class="nav-tab-btn px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium">Thống kê</button>
 
-        <button id="theme-toggle-btn" type="button" class="icon-btn ml-1 px-2.5 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5" aria-label="Chuyển đổi giao diện sáng hoặc tối">
+        <button id="theme-toggle-btn" type="button" class="icon-btn ml-1 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5" aria-label="Chuyển đổi giao diện sáng hoặc tối">
           <span class="theme-option-dark flex items-center gap-1.5">
-            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <span class="hidden sm:inline">Tối</span>
           </span>
           <span class="theme-option-light flex items-center gap-1.5">
-            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
             <span class="hidden sm:inline">Sáng</span>
           </span>
         </button>
@@ -65,104 +62,94 @@
   <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Main Content -->
-  <main id="main-content" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main id="main-content" tabindex="-1" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
 
     <!-- VIEW: DASHBOARD -->
-    <section id="view-dashboard" class="space-y-8">
-      <div class="surface-card rounded-2xl p-6 sm:p-8 border">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div class="space-y-2 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold badge-accent">
-              <span>Slide bài giảng &amp; Đề thi PTIT</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Hệ thống Ôn tập Nhập môn Trí tuệ Nhân tạo</h1>
-            <p class="text-muted text-sm sm:text-base leading-relaxed">
-              Bao phủ toàn bộ 5 phần trọng tâm: Tìm kiếm không gian trạng thái, Logic mệnh đề (Ch. 2A), Logic vị từ (Ch. 2B), Suy diễn xác suất &amp; Mạng Bayes, và Học máy (ID3, Naive Bayes, k-NN) với 240 câu hỏi trắc nghiệm Single-choice &amp; Multiple-choice kèm giải thích chi tiết từng bước.
-            </p>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
-            <div class="stat-pill rounded-xl p-3.5 border text-center">
-              <div id="dash-total-q" class="text-2xl font-bold">240</div>
-              <div class="text-xs text-muted mt-0.5">Tổng câu hỏi</div>
-            </div>
-            <div class="stat-pill rounded-xl p-3.5 border text-center">
-              <div id="dash-done-q" class="text-2xl font-bold text-accent">0</div>
-              <div class="text-xs text-muted mt-0.5">Đã hoàn thành</div>
-            </div>
-            <div class="stat-pill rounded-xl p-3.5 border text-center">
-              <div id="dash-accuracy" class="text-2xl font-bold text-success">0%</div>
-              <div class="text-xs text-muted mt-0.5">Độ chính xác</div>
-            </div>
-            <div class="stat-pill rounded-xl p-3.5 border text-center">
-              <div id="dash-bookmarks" class="text-2xl font-bold text-warning">0</div>
-              <div class="text-xs text-muted mt-0.5">Đánh dấu / Sai</div>
-            </div>
-          </div>
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Minimalist Workspace Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-1">
+        <div class="space-y-1">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Ngân hàng Ôn tập Trắc nghiệm</h1>
+          <p class="text-xs sm:text-sm text-muted">240 câu hỏi • 5 chuyên đề (Ch. 1, 2A, 2B, 3, 4) • Slide &amp; Đề thi PTIT</p>
         </div>
-
-        <!-- Quick Actions -->
-        <div class="mt-6 pt-6 border-t flex flex-wrap gap-3">
-          <button id="quick-practice-all-btn" type="button" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold">
-            Luyện tập ngẫu nhiên (Tất cả)
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="quick-practice-all-btn" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold">
+            Luyện tập ngay
           </button>
-          <button id="quick-exam-btn" type="button" class="btn-secondary px-4 py-2.5 rounded-xl text-sm font-semibold">
-            Thi thử 40 câu (45 phút)
+          <button id="quick-exam-btn" type="button" class="btn-secondary px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium">
+            Thi thử 40 câu
           </button>
-          <button id="quick-custom-setup-btn" type="button" class="btn-outline px-4 py-2.5 rounded-xl text-sm font-semibold">
-            Thiết lập đề tùy chỉnh
-          </button>
-          <button id="quick-mistakes-btn" type="button" class="btn-outline px-4 py-2.5 rounded-xl text-sm font-semibold">
-            Ôn lại câu làm sai (<span id="mistakes-count-label">0</span>)
-          </button>
-          <button id="quick-bookmarks-btn" type="button" class="btn-outline px-4 py-2.5 rounded-xl text-sm font-semibold">
-            Câu đã đánh dấu (<span id="bookmarks-count-label">0</span>)
+          <button id="quick-custom-setup-btn" type="button" class="btn-outline px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium">
+            Tùy chỉnh đề
           </button>
         </div>
       </div>
 
-      <!-- Practice Filter Bar -->
-      <div class="surface-card rounded-2xl p-5 border">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+      <!-- Compact Horizontal Metric Strip -->
+      <div class="stat-strip rounded-xl border grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x">
+        <div class="px-4 py-3.5">
+          <div class="text-xs text-muted">Tổng câu hỏi</div>
+          <div id="dash-total-q" class="text-xl font-bold tabular-nums mt-0.5">240</div>
+        </div>
+        <div class="px-4 py-3.5">
+          <div class="text-xs text-muted">Đã hoàn thành</div>
+          <div id="dash-done-q" class="text-xl font-bold tabular-nums text-accent mt-0.5">0</div>
+        </div>
+        <div class="px-4 py-3.5">
+          <div class="text-xs text-muted">Độ chính xác</div>
+          <div id="dash-accuracy" class="text-xl font-bold tabular-nums text-success mt-0.5">0%</div>
+        </div>
+        <div class="px-4 py-3.5 flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-bold">Luyện tập theo Chương &amp; Bộ lọc</h2>
-            <p class="text-xs text-muted mt-0.5">Chọn bộ lọc trước khi bấm vào chương bên dưới để tùy chỉnh phiên luyện tập.</p>
+            <div class="text-xs text-muted">Đánh dấu / Sai</div>
+            <div id="dash-bookmarks" class="text-xl font-bold tabular-nums text-warning mt-0.5">0 / 0</div>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <label for="filter-category" class="text-xs font-medium text-muted">Dạng câu:
-              <select id="filter-category" class="select-input ml-1 px-2.5 py-1.5 rounded-lg text-sm border">
-                <option value="all">Tất cả (Lý thuyết &amp; Bài tập)</option>
-                <option value="theory">Chỉ Lý thuyết</option>
-                <option value="exercise">Chỉ Bài tập thực hành</option>
-              </select>
+        </div>
+      </div>
+
+      <!-- Focused Review Shortcuts + Practice Filters -->
+      <div class="space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-semibold mr-1">Chuyên đề ôn tập</h2>
+            <button id="quick-mistakes-btn" type="button" class="btn-ghost px-2.5 py-1 rounded-md text-xs font-medium border">
+              Ôn câu sai (<span id="mistakes-count-label" class="tabular-nums">0</span>)
+            </button>
+            <button id="quick-bookmarks-btn" type="button" class="btn-ghost px-2.5 py-1 rounded-md text-xs font-medium border">
+              Đã đánh dấu (<span id="bookmarks-count-label" class="tabular-nums">0</span>)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="filter-category" aria-label="Dạng câu hỏi" class="select-input px-2.5 py-1.5 rounded-lg text-xs border">
+              <option value="all">Dạng: Tất cả</option>
+              <option value="theory">Lý thuyết</option>
+              <option value="exercise">Bài tập</option>
+            </select>
+            <select id="filter-difficulty" aria-label="Độ khó" class="select-input px-2.5 py-1.5 rounded-lg text-xs border">
+              <option value="all">Độ khó: Tất cả</option>
+              <option value="easy">Cơ bản</option>
+              <option value="medium">Vận dụng</option>
+              <option value="hard">Nâng cao</option>
+            </select>
+            <select id="filter-type" aria-label="Loại câu hỏi" class="select-input px-2.5 py-1.5 rounded-lg text-xs border">
+              <option value="all">Loại: Tất cả</option>
+              <option value="single">Single-choice</option>
+              <option value="multiple">Multiple-choice</option>
+            </select>
+            <label for="filter-shuffle" class="inline-flex items-center gap-1.5 text-xs text-muted cursor-pointer px-1.5 py-1">
+              <input id="filter-shuffle" type="checkbox" class="w-3.5 h-3.5">
+              <span>Xáo câu</span>
             </label>
-            <label for="filter-difficulty" class="text-xs font-medium text-muted">Độ khó:
-              <select id="filter-difficulty" class="select-input ml-1 px-2.5 py-1.5 rounded-lg text-sm border">
-                <option value="all">Tất cả độ khó</option>
-                <option value="easy">Cơ bản (Easy)</option>
-                <option value="medium">Vận dụng (Medium)</option>
-                <option value="hard">Nâng cao / Câu bẫy (Hard)</option>
-              </select>
-            </label>
-            <label for="filter-type" class="text-xs font-medium text-muted">Loại:
-              <select id="filter-type" class="select-input ml-1 px-2.5 py-1.5 rounded-lg text-sm border">
-                <option value="all">Single &amp; Multiple</option>
-                <option value="single">Chỉ Single-choice</option>
-                <option value="multiple">Chỉ Multiple-choice</option>
-              </select>
-            </label>
-            <label for="filter-shuffle" class="inline-flex items-center gap-2 text-sm cursor-pointer px-2 py-1">
-              <input id="filter-shuffle" type="checkbox" class="w-4 h-4">
-              <span>Xáo câu hỏi</span>
-            </label>
-            <label for="filter-shuffle-options" class="inline-flex items-center gap-2 text-sm cursor-pointer px-2 py-1">
-              <input id="filter-shuffle-options" type="checkbox" class="w-4 h-4">
+            <label for="filter-shuffle-options" class="inline-flex items-center gap-1.5 text-xs text-muted cursor-pointer px-1.5 py-1">
+              <input id="filter-shuffle-options" type="checkbox" class="w-3.5 h-3.5">
               <span>Xáo đáp án</span>
             </label>
           </div>
         </div>
 
-        <!-- Chapter Cards Grid -->
-        <div id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Minimalist Chapter List -->
+        <div id="chapters-grid" class="space-y-2.5">
           <!-- Rendered dynamically by app.js -->
         </div>
       </div>
@@ -500,8 +487,8 @@
   </main>
 
   <footer class="border-t py-5 text-center text-xs text-muted">
-    <div class="max-w-6xl mx-auto px-4">
-      Ứng dụng Web Quiz ôn tập Nhập môn Trí tuệ Nhân tạo — Tương thích offline (`file://`) &amp; GitHub Pages.
+    <div class="max-w-5xl mx-auto px-4">
+      Ôn tập Nhập môn Trí tuệ Nhân tạo — Hỗ trợ offline (<code>file://</code>) &amp; GitHub Pages.
     </div>
   </footer>
 

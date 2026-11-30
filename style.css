@@ -1,61 +1,67 @@
 :root {
   color-scheme: light dark;
 
-  /* Raw light & dark tokens */
-  --bg-page-light: #f8fafc;
-  --bg-page-dark: #0b1120;
+  /* Linear / Notion Neutral Palette — Light & Dark */
+  --bg-page-light: #fafafa;
+  --bg-page-dark: #09090b;
   --bg-card-light: #ffffff;
-  --bg-card-dark: #111827;
-  --bg-subtle-light: #f1f5f9;
-  --bg-subtle-dark: #1e293b;
-  --bg-hover-light: #e2e8f0;
-  --bg-hover-dark: #273549;
+  --bg-card-dark: #111114;
+  --bg-subtle-light: #f4f4f5;
+  --bg-subtle-dark: #18181b;
+  --bg-hover-light: #e4e4e7;
+  --bg-hover-dark: #27272a;
+  --header-bg-light: rgba(250, 250, 250, 0.85);
+  --header-bg-dark: rgba(9, 9, 11, 0.85);
 
-  --text-primary-light: #0f172a;
-  --text-primary-dark: #f1f5f9;
-  --text-muted-light: #475569;
-  --text-muted-dark: #94a3b8;
+  --text-primary-light: #18181b;
+  --text-primary-dark: #f4f4f5;
+  --text-muted-light: #52525b;
+  --text-muted-dark: #a1a1aa;
 
-  --border-light: #e2e8f0;
-  --border-dark: #263244;
+  --border-light: #e4e4e7;
+  --border-dark: #27272a;
+  --border-strong-light: #d4d4d8;
+  --border-strong-dark: #3f3f46;
 
-  --accent-light: #2563eb;
-  --accent-dark: #60a5fa;
-  --accent-hover-light: #1d4ed8;
-  --accent-hover-dark: #3b82f6;
-  --accent-soft-light: #eff6ff;
-  --accent-soft-dark: #172554;
+  --accent-light: #4f46e5;
+  --accent-dark: #818cf8;
+  --accent-hover-light: #4338ca;
+  --accent-hover-dark: #6366f1;
+  --accent-soft-light: #eef2ff;
+  --accent-soft-dark: rgba(99, 102, 241, 0.14);
   --accent-text-on-solid-light: #ffffff;
-  --accent-text-on-solid-dark: #0b1120;
+  --accent-text-on-solid-dark: #09090b;
 
   --success-light: #15803d;
   --success-dark: #4ade80;
   --success-bg-light: #f0fdf4;
-  --success-bg-dark: #052e16;
+  --success-bg-dark: rgba(21, 128, 61, 0.14);
 
   --danger-light: #b91c1c;
   --danger-dark: #f87171;
   --danger-bg-light: #fef2f2;
-  --danger-bg-dark: #450a0a;
+  --danger-bg-dark: rgba(185, 28, 28, 0.15);
 
   --warning-light: #b45309;
   --warning-dark: #fbbf24;
   --warning-bg-light: #fffbeb;
-  --warning-bg-dark: #451a03;
+  --warning-bg-dark: rgba(180, 83, 9, 0.16);
 
-  --scrollbar-track-light: #f1f5f9;
-  --scrollbar-track-dark: #0f172a;
-  --scrollbar-thumb-light: #94a3b8;
-  --scrollbar-thumb-dark: #475569;
+  --scrollbar-track-light: #f4f4f5;
+  --scrollbar-track-dark: #111114;
+  --scrollbar-thumb-light: #a1a1aa;
+  --scrollbar-thumb-dark: #3f3f46;
 
   /* Default semantic tokens (Light) */
   --bg-page: var(--bg-page-light);
   --bg-card: var(--bg-card-light);
   --bg-subtle: var(--bg-subtle-light);
   --bg-hover: var(--bg-hover-light);
+  --header-bg: var(--header-bg-light);
   --text-primary: var(--text-primary-light);
   --text-muted: var(--text-muted-light);
   --border-color: var(--border-light);
+  --border-strong: var(--border-strong-light);
   --accent: var(--accent-light);
   --accent-hover: var(--accent-hover-light);
   --accent-soft: var(--accent-soft-light);
@@ -70,16 +76,17 @@
   --scrollbar-thumb: var(--scrollbar-thumb-light);
 }
 
-/* Fallback for browsers without light-dark() when OS prefers dark */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg-page: var(--bg-page-dark);
     --bg-card: var(--bg-card-dark);
     --bg-subtle: var(--bg-subtle-dark);
     --bg-hover: var(--bg-hover-dark);
+    --header-bg: var(--header-bg-dark);
     --text-primary: var(--text-primary-dark);
     --text-muted: var(--text-muted-dark);
     --border-color: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
     --accent: var(--accent-dark);
     --accent-hover: var(--accent-hover-dark);
     --accent-soft: var(--accent-soft-dark);
@@ -95,7 +102,6 @@
   }
 }
 
-/* Map <meta name="color-scheme"> back to CSS color-scheme */
 :root:has(> head > meta[name="color-scheme"][content="dark"]),
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -103,9 +109,11 @@
   --bg-card: var(--bg-card-dark);
   --bg-subtle: var(--bg-subtle-dark);
   --bg-hover: var(--bg-hover-dark);
+  --header-bg: var(--header-bg-dark);
   --text-primary: var(--text-primary-dark);
   --text-muted: var(--text-muted-dark);
   --border-color: var(--border-dark);
+  --border-strong: var(--border-strong-dark);
   --accent: var(--accent-dark);
   --accent-hover: var(--accent-hover-dark);
   --accent-soft: var(--accent-soft-dark);
@@ -125,16 +133,17 @@
   color-scheme: light;
 }
 
-/* Modern light-dark() enhancement */
 @supports (color: light-dark(white, black)) {
   :root {
     --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
     --bg-card: light-dark(var(--bg-card-light), var(--bg-card-dark));
     --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
     --bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+    --header-bg: light-dark(var(--header-bg-light), var(--header-bg-dark));
     --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
     --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
     --border-color: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
     --accent: light-dark(var(--accent-light), var(--accent-dark));
     --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
@@ -158,7 +167,7 @@
 }
 
 html {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-primary);
   accent-color: var(--accent);
@@ -171,7 +180,15 @@ body {
   color: var(--text-primary);
 }
 
-/* Visually hidden utility (accessible to screen readers) */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -197,13 +214,12 @@ body {
   text-decoration: none;
 }
 
-/* Focus indicators */
 :where(a:any-link, button, input, select, summary):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* Theme toggle dual-option visibility without JS dependency */
+/* Theme toggle dual-option visibility */
 .theme-option-light {
   display: none;
 }
@@ -238,14 +254,21 @@ body {
   display: none;
 }
 
-/* Surfaces & Typography Helpers */
+/* Minimalist Surfaces */
 .site-header {
-  background-color: var(--bg-card);
+  background-color: var(--header-bg);
   border-color: var(--border-color);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .surface-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.stat-strip {
   background-color: var(--bg-card);
   border-color: var(--border-color);
 }
@@ -255,29 +278,21 @@ body {
   border-color: var(--border-color);
 }
 
-.text-muted {
-  color: var(--text-muted);
-}
-
-.text-accent {
-  color: var(--accent);
-}
-
-.text-success {
-  color: var(--success);
-}
-
-.text-danger {
-  color: var(--danger);
-}
-
-.text-warning {
-  color: var(--warning);
-}
+.text-muted { color: var(--text-muted); }
+.text-accent { color: var(--accent); }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+.text-warning { color: var(--warning); }
 
 .badge-accent {
   background-color: var(--accent-soft);
   color: var(--accent);
+}
+
+.badge-subtle {
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
 }
 
 .brand-btn {
@@ -288,75 +303,101 @@ body {
 }
 
 .brand-badge {
-  background-color: var(--accent);
-  color: var(--accent-on-solid);
+  background-color: var(--text-primary);
+  color: var(--bg-page);
 }
 
-/* Buttons */
+/* Buttons — Crisp Notion / Linear styling */
 button {
   font-family: inherit;
   cursor: pointer;
-  min-block-size: 36px;
+  min-block-size: 34px;
 }
 
 .nav-tab-btn {
   background: transparent;
   border: 1px solid transparent;
   color: var(--text-muted);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  position: relative;
+  transition: background-color 0.12s ease, color 0.12s ease;
 }
 .nav-tab-btn:hover {
   background-color: var(--bg-subtle);
   color: var(--text-primary);
 }
 .nav-tab-btn[aria-current="page"] {
-  background-color: var(--accent-soft);
-  color: var(--accent);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-color);
   font-weight: 600;
 }
 
 .icon-btn {
-  background-color: var(--bg-subtle);
-  color: var(--text-primary);
+  background-color: var(--bg-card);
+  color: var(--text-muted);
   border: 1px solid var(--border-color);
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 .icon-btn:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
 }
 
 .btn-primary {
   background-color: var(--accent);
   color: var(--accent-on-solid);
   border: 1px solid transparent;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.12s ease, opacity 0.12s ease;
 }
 .btn-primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
 }
 .btn-primary:disabled {
-  opacity: 0.55;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .btn-secondary {
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid transparent;
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--bg-hover);
+}
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .btn-outline {
   background-color: var(--bg-card);
   color: var(--text-primary);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 .btn-outline:hover:not(:disabled) {
   background-color: var(--bg-subtle);
 }
 .btn-outline:disabled {
   opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+.btn-ghost:disabled {
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -369,17 +410,18 @@ button {
 .select-input {
   background-color: var(--bg-card);
   color: var(--text-primary);
-  border-color: var(--border-color);
+  border-color: var(--border-strong);
 }
 
-/* Chapter Cards */
-.chapter-card {
-  background-color: var(--bg-subtle);
+/* Minimalist Chapter Rows / Cards */
+.chapter-row {
+  background-color: var(--bg-card);
   border-color: var(--border-color);
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-.chapter-card:hover {
-  border-color: var(--accent);
+.chapter-row:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
 }
 
 .progress-track {
@@ -394,12 +436,12 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  padding: 0.875rem 1rem;
-  border-radius: 0.75rem;
-  border: 1.5px solid var(--border-color);
+  padding: 0.85rem 1rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border-strong);
   background-color: var(--bg-card);
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
   min-block-size: 44px;
 }
 
@@ -431,15 +473,15 @@ button {
 .option-row input[type="radio"],
 .option-row input[type="checkbox"] {
   margin-top: 0.22rem;
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1rem;
+  height: 1rem;
   flex-shrink: 0;
   cursor: pointer;
 }
 
 .option-chip {
-  background-color: var(--bg-subtle);
-  border-color: var(--border-color);
+  background-color: var(--bg-card);
+  border-color: var(--border-strong);
 }
 
 /* Question Navigator Tiles */
@@ -447,11 +489,12 @@ button {
   border: 1px solid var(--border-color);
   background-color: var(--bg-subtle);
   color: var(--text-primary);
-  border-radius: 0.5rem;
+  border-radius: 0.45rem;
   font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.4rem 0.25rem;
-  min-block-size: 36px;
+  font-variant-numeric: tabular-nums;
+  padding: 0.35rem 0.25rem;
+  min-block-size: 34px;
   position: relative;
 }
 .nav-tile.is-answered,
@@ -482,11 +525,11 @@ button {
   position: absolute;
   top: -3px;
   right: 2px;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   color: var(--warning);
 }
 
-/* Explanation & Tables inside questions */
+/* Explanation & Tables */
 .explanation-correct {
   background-color: var(--success-bg);
   border-color: var(--success);
@@ -537,9 +580,9 @@ button {
 /* Setup Controls, Quick Count Pills & Toggle Switches */
 .setup-radio-card,
 .toggle-card {
-  background-color: var(--bg-subtle);
-  border-color: var(--border-color);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  background-color: var(--bg-card);
+  border-color: var(--border-strong);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
 }
 
 .setup-radio-card:has(input:checked),
@@ -551,8 +594,8 @@ button {
 .quick-count-btn {
   background-color: var(--bg-card);
   color: var(--text-primary);
-  border-color: var(--border-color);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  border-color: var(--border-strong);
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
 .quick-count-btn:hover {
@@ -566,18 +609,17 @@ button {
   border-color: var(--accent);
 }
 
-/* Native accessible toggle switch */
 .toggle-switch {
   appearance: none;
   -webkit-appearance: none;
   position: relative;
-  width: 2.75rem;
-  height: 1.5rem;
+  width: 2.6rem;
+  height: 1.45rem;
   border-radius: 9999px;
   background-color: var(--bg-hover);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .toggle-switch::before {
@@ -585,12 +627,12 @@ button {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.05rem;
+  height: 1.05rem;
   border-radius: 9999px;
   background-color: var(--bg-card);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: transform 0.18s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 0.15s ease;
 }
 
 .toggle-switch:checked {
@@ -599,13 +641,13 @@ button {
 }
 
 .toggle-switch:checked::before {
-  transform: translateX(1.22rem);
+  transform: translateX(1.12rem);
 }
 
 /* Question Diagram / Image Preview & Lightbox */
 .q-image-btn {
   background-color: #ffffff;
-  border-color: var(--border-color);
+  border-color: var(--border-strong);
   max-width: min(100%, 540px);
   padding: 0.5rem 0.5rem 0;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -613,7 +655,7 @@ button {
 
 .q-image-btn:hover {
   border-color: var(--accent);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.12);
 }
 
 .q-image-preview {
@@ -621,14 +663,14 @@ button {
   width: auto;
   max-width: 100%;
   object-fit: contain;
-  border-radius: 0.5rem;
+  border-radius: 0.45rem;
 }
 
 .q-image-caption {
-  color: #475569;
-  background-color: #f8fafc;
+  color: #52525b;
+  background-color: #fafafa;
   margin: 0.45rem -0.5rem 0;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e4e4e7;
 }
 
 .lightbox-stage {
@@ -638,8 +680,8 @@ button {
 
 .review-image-btn {
   background-color: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
   padding: 0.35rem;
   max-width: min(100%, 360px);
   display: inline-block;
@@ -654,7 +696,7 @@ button {
   width: auto;
   max-width: 100%;
   object-fit: contain;
-  border-radius: 0.4rem;
+  border-radius: 0.35rem;
 }
 
 /* Native Modal Dialog rules */
@@ -669,22 +711,30 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(2px);
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(3px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Fallback for older browsers without accent-color */
-@supports not (accent-color: auto) {
-  .option-row input[type="checkbox"],
-  .option-row input[type="radio"] {
-    width: 1.15rem;
-    height: 1.15rem;
+/* Forced Colors Mode fallback */
+@media (forced-colors: active) {
+  .nav-tab-btn[aria-current="page"],
+  .quick-count-btn[aria-pressed="true"],
+  .option-row.option-selected,
+  .nav-tile.is-current {
+    outline: 2px solid Highlight;
   }
 }
 
-/* Fallback for scrollbar-color */
+@supports not (accent-color: auto) {
+  .option-row input[type="checkbox"],
+  .option-row input[type="radio"] {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
 @supports not (scrollbar-color: auto) {
   #q-navigator-grid::-webkit-scrollbar {
     width: 8px;
@@ -699,10 +749,8 @@ dialog::backdrop {
   }
 }
 
-/* KaTeX overflow safety on narrow screens */
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
 }
-

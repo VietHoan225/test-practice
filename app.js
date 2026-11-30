@@ -424,35 +424,39 @@
       const pct = chTotal > 0 ? Math.round((chDone / chTotal) * 100) : 0;
       const chAcc = chDone > 0 ? Math.round((chCorrect / chDone) * 100) : 0;
 
-      const card = document.createElement("div");
-      card.className = "chapter-card rounded-xl p-5 border flex flex-col justify-between gap-4";
-      card.innerHTML = `
-        <div class="space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <h3 class="font-bold text-base leading-snug">${escapeHtml(meta.title)}</h3>
-            <span class="badge-accent px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0">${chTotal} câu</span>
+      const row = document.createElement("div");
+      row.className = "chapter-row rounded-xl px-4 py-3.5 sm:px-5 border flex flex-col lg:flex-row lg:items-center justify-between gap-3.5";
+      const cleanTitle = meta.title.replace(/^Chương [^:]+:\s*/, "");
+      row.innerHTML = `
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-subtle px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums">${formatChapterLabel(meta.chapter)}</span>
+            <h3 class="font-semibold text-sm sm:text-[15px] leading-snug truncate">${escapeHtml(cleanTitle)}</h3>
+            <span class="text-xs text-muted tabular-nums">· ${chTotal} câu</span>
           </div>
-          <p class="text-xs text-muted leading-relaxed">${escapeHtml(meta.subtitle)}</p>
+          <p class="text-xs text-muted truncate">${escapeHtml(meta.subtitle)}</p>
         </div>
-        <div class="space-y-2">
-          <div class="flex justify-between text-xs text-muted">
-            <span>Tiến độ: ${chDone}/${chTotal} (${pct}%)</span>
-            <span>Đúng: ${chAcc}%</span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3 shrink-0">
+          <div class="sm:w-40 space-y-1.5">
+            <div class="flex justify-between text-[11px] text-muted tabular-nums">
+              <span>${chDone}/${chTotal} đã làm</span>
+              <span>${chAcc}% đúng</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full progress-track overflow-hidden">
+              <div class="h-full progress-fill" style="width: ${pct}%"></div>
+            </div>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-            <div class="h-full progress-fill" style="width: ${pct}%"></div>
-          </div>
-          <div class="pt-1 flex flex-wrap gap-2">
-            <button type="button" data-start-chapter="${meta.chapter}" class="btn-primary px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex-1">
-              Luyện ${formatChapterLabel(meta.chapter)}
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-start-chapter-undone="${meta.chapter}" class="btn-ghost px-2.5 py-1.5 rounded-lg text-xs font-medium tabular-nums" ${chDone >= chTotal ? "disabled" : ""}>
+              Chưa làm (${chTotal - chDone})
             </button>
-            <button type="button" data-start-chapter-undone="${meta.chapter}" class="btn-outline px-3 py-2 rounded-lg text-xs font-medium" ${chDone >= chTotal ? "disabled" : ""}>
-              Câu chưa làm (${chTotal - chDone})
+            <button type="button" data-start-chapter="${meta.chapter}" class="btn-outline px-3 py-1.5 rounded-lg text-xs font-semibold">
+              Luyện tập →
             </button>
           </div>
         </div>
       `;
-      grid.appendChild(card);
+      grid.appendChild(row);
     }
 
     $$("[data-start-chapter]").forEach((btn) => {
