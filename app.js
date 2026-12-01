@@ -984,6 +984,26 @@
     };
   }
 
+  function applyShuffleOptionsToUnanswered(sessionObj) {
+    if (!sessionObj || !$("#filter-shuffle-options")?.checked) return 0;
+    let shuffledCount = 0;
+    sessionObj.questions = sessionObj.questions.map((q) => {
+      if (
+        sessionObj.checked.has(q.id) ||
+        sessionObj.selections.has(q.id) ||
+        Array.isArray(q.optionOrder) ||
+        !Array.isArray(q.options) ||
+        q.options.length <= 1
+      ) {
+        return q;
+      }
+      shuffledCount++;
+      const order = shuffleArray(q.options.map((_, i) => i));
+      return applyOptionOrder(q, order);
+    });
+    return shuffledCount;
+  }
+
   function resumeSavedSession(key) {
     const saved = savedSessions.byKey[key];
     const built = buildSessionFromSaved(saved, { subtractElapsed: false });
@@ -992,6 +1012,7 @@
       renderDashboard();
       return;
     }
+    applyShuffleOptionsToUnanswered(built);
     mountSession(built);
   }
 
@@ -1006,11 +1027,23 @@
 
     const total = built.questions.length;
     const answeredCount = built.selections.size;
+    const willShuffleRemaining =
+      Boolean($("#filter-shuffle-options")?.checked) &&
+      built.questions.some(
+        (q) => !built.checked.has(q.id) && !built.selections.has(q.id) && !Array.isArray(q.optionOrder) && q.options.length > 1
+      );
+    const shuffleNote = willShuffleRemaining
+      ? " (Các câu chưa chọn sẽ được xáo đáp án.)"
+      : "";
+
     showChoiceDialog(
       "Tiếp tục phiên đang làm?",
-      `Bạn đang làm dở "${built.title}" ở câu ${built.index + 1}/${total} (${answeredCount} câu đã chọn). Bạn muốn tiếp tục từ chỗ cũ hay làm mới từ đầu?`,
+      `Bạn đang làm dở "${built.title}" ở câu ${built.index + 1}/${total} (${answeredCount} câu đã chọn). Bạn muốn tiếp tục từ chỗ cũ hay làm mới từ đầu?${shuffleNote}`,
       `Tiếp tục (Câu ${built.index + 1})`,
-      () => mountSession(built),
+      () => {
+        applyShuffleOptionsToUnanswered(built);
+        mountSession(built);
+      },
       "Làm mới từ đầu",
       () => {
         clearSessionByKey(key);
