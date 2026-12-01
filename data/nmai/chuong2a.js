@@ -16,7 +16,7 @@ window.QUIZ_DATA.chuong2a = [
       "Đồ thị có hướng, Bảng xác suất điều kiện và Tập mẫu"
     ],
     correctAnswers: [0],
-    explanation: "Slide `2_Propositional Logic` trang 5 định nghĩa: Ngôn ngữ biểu diễn tri thức = Cú pháp + Ngữ nghĩa + Cơ chế lập luận. Phương án B thiếu cơ chế lập luận; C thuộc tìm kiếm Chương 1; D thuộc Mạng Bayes Chương 3."
+    explanation: "Slide `2_Propositional Logic` trang 5 định nghĩa: Ngôn ngữ biểu diễn tri thức = Cú pháp + Ngữ nghĩa + Cơ chế lập luận. Phương án [[OPT:1]] thiếu cơ chế lập luận; [[OPT:2]] thuộc tìm kiếm Chương 1; [[OPT:3]] thuộc Mạng Bayes Chương 3."
   },
   {
     id: "c2a_002",
@@ -33,7 +33,7 @@ window.QUIZ_DATA.chuong2a = [
       "Luôn chuyển đổi được thành bài toán hồi quy tuyến tính"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 6 liệt kê đúng 3 yêu cầu đối với ngôn ngữ biểu diễn tri thức tốt: Khả năng biểu diễn tốt, Hiệu quả, và Gần với ngôn ngữ tự nhiên. Phương án D không liên quan."
+    explanation: "Slide trang 6 liệt kê đúng 3 yêu cầu đối với ngôn ngữ biểu diễn tri thức tốt: Khả năng biểu diễn tốt, Hiệu quả, và Gần với ngôn ngữ tự nhiên. Phương án [[OPT:3]] không liên quan."
   },
   {
     id: "c2a_003",
@@ -84,7 +84,7 @@ window.QUIZ_DATA.chuong2a = [
       "Mỗi công thức vững chắc đều là không thỏa được"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 11: Thỏa được (đúng trong ít nhất một minh họa, còn gọi là có mô hình), Vững chắc (đúng trong mọi minh họa, ví dụ $P\\vee \\neg P$), Không thỏa được (sai trong mọi minh họa, ví dụ $P\\wedge \\neg P$). Phương án D sai vì mọi công thức vững chắc đều thỏa được."
+    explanation: "Slide trang 11: Thỏa được (đúng trong ít nhất một minh họa, còn gọi là có mô hình), Vững chắc (đúng trong mọi minh họa, ví dụ $P\\vee \\neg P$), Không thỏa được (sai trong mọi minh họa, ví dụ $P\\wedge \\neg P$). Phương án [[OPT:3]] sai vì mọi công thức vững chắc đều thỏa được."
   },
   {
     id: "c2a_006",
@@ -101,7 +101,7 @@ window.QUIZ_DATA.chuong2a = [
       "$A \\Leftrightarrow B \\equiv (A \\Rightarrow B) \\wedge (B \\Rightarrow A)$"
     ],
     correctAnswers: [0],
-    explanation: "Theo luật De Morgan (slide trang 12): $\\neg(A \\vee B) \\equiv \\neg A \\wedge \\neg B$ (cả hai vế đều phải có phủ định!). Phương án A thiếu dấu phủ định trước $B$. Các phương án B, C, D đều đúng."
+    explanation: "Theo luật De Morgan (slide trang 12): $\\neg(A \\vee B) \\equiv \\neg A \\wedge \\neg B$ (cả hai vế đều phải có phủ định!). Phương án [[OPT:0]] thiếu dấu phủ định trước $B$. Các phương án [[OPT:1]], [[OPT:2]], [[OPT:3]] đều đúng."
   },
   {
     id: "c2a_007",
@@ -118,7 +118,7 @@ window.QUIZ_DATA.chuong2a = [
       "Khử $\\Rightarrow$ $\\to$ Skolemization $\\to$ Loại bỏ $\\forall$ $\\to$ Khử $\\Leftrightarrow$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 15 (`2_Propositional Logic`) nêu 5 bước: (1) Khử $\\Leftrightarrow$, (2) Khử $\\Rightarrow$, (3) Chuyển $\\neg$ vào sát ký hiệu mệnh đề bằng De Morgan, (4) Khử phủ định kép $\\neg(\\neg A)\\equiv A$, (5) Áp dụng luật phân phối $A \\vee (B \\wedge C) \\equiv (A \\vee B) \\wedge (A \\vee C)$. D sai vì Skolemization và $\\forall$ thuộc logic vị từ."
+    explanation: "Slide trang 15 (`2_Propositional Logic`) nêu 5 bước: (1) Khử $\\Leftrightarrow$, (2) Khử $\\Rightarrow$, (3) Chuyển $\\neg$ vào sát ký hiệu mệnh đề bằng De Morgan, (4) Khử phủ định kép $\\neg(\\neg A)\\equiv A$, (5) Áp dụng luật phân phối $A \\vee (B \\wedge C) \\equiv (A \\vee B) \\wedge (A \\vee C)$. [[OPT:3]] sai vì Skolemization và $\\forall$ thuộc logic vị từ."
   },
   {
     id: "c2a_008",
@@ -135,7 +135,7 @@ window.QUIZ_DATA.chuong2a = [
       "Phương pháp dùng bảng chân lý có thể áp dụng trực tiếp cho mọi bài toán trong logic vị từ cấp 1"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 22–23 (`2_Propositional Logic`): Đúng đắn nếu kết luận là hệ quả logic của điều kiện; Đầy đủ nếu tìm ra mọi hệ quả logic của điều kiện; bảng chân lý đúng đắn và đầy đủ trong logic mệnh đề nhưng tốn $2^n$ dòng. Phương án D sai vì logic vị từ có biến nhận vô số giá trị."
+    explanation: "Slide trang 22–23 (`2_Propositional Logic`): Đúng đắn nếu kết luận là hệ quả logic của điều kiện; Đầy đủ nếu tìm ra mọi hệ quả logic của điều kiện; bảng chân lý đúng đắn và đầy đủ trong logic mệnh đề nhưng tốn $2^n$ dòng. Phương án [[OPT:3]] sai vì logic vị từ có biến nhận vô số giá trị."
   },
   {
     id: "c2a_009",
@@ -169,7 +169,7 @@ window.QUIZ_DATA.chuong2a = [
       "Từ $\\alpha \\vee \\beta$ và $\\beta$ suy ra $\\alpha$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 26: Phép giải (Resolution) là $\\frac{\\alpha \\vee \\beta,\\; \\neg\\beta \\vee \\gamma}{\\alpha \\vee \\gamma}$. Hai literal đối ngẫu ($\\beta$ và $\\neg\\beta$) triệt tiêu nhau trong phép tuyển, không phải phép hội (B sai) hay hai literal cùng dấu (D sai)."
+    explanation: "Slide trang 26: Phép giải (Resolution) là $\\frac{\\alpha \\vee \\beta,\\; \\neg\\beta \\vee \\gamma}{\\alpha \\vee \\gamma}$. Hai literal đối ngẫu ($\\beta$ và $\\neg\\beta$) triệt tiêu nhau trong phép tuyển, không phải phép hội ([[OPT:1]] sai) hay hai literal cùng dấu ([[OPT:3]] sai)."
   },
   {
     id: "c2a_011",
@@ -204,7 +204,7 @@ window.QUIZ_DATA.chuong2a = [
       "Biểu thức $P \\Rightarrow Q$ là một câu tuyển (clause)"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 8–9: Các ký hiệu chân lý (`True`, `False`) và các biến mệnh đề (`P, Q`) là công thức, trong đó các ký hiệu mệnh đề đơn lẻ là *câu đơn*; $P$ là literal dương, $\\neg P$ là literal âm. E sai vì câu tuyển có dạng $A_1 \\vee \\dots \\vee A_m$."
+    explanation: "Slide trang 8–9: Các ký hiệu chân lý (`True`, `False`) và các biến mệnh đề (`P, Q`) là công thức, trong đó các ký hiệu mệnh đề đơn lẻ là *câu đơn*; $P$ là literal dương, $\\neg P$ là literal âm. [[OPT:4]] sai vì câu tuyển có dạng $A_1 \\vee \\dots \\vee A_m$."
   },
   {
     id: "c2a_013",
@@ -221,7 +221,7 @@ window.QUIZ_DATA.chuong2a = [
       "$A \\Rightarrow B \\equiv B \\Rightarrow A$ (luật giao hoán của phép kéo theo)"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 13: Phép hội $\\wedge$ và phép tuyển $\\vee$ có tính giao hoán, kết hợp và phân phối lẫn nhau (A, B, C đều đúng). D sai vì phép kéo theo $\\Rightarrow$ KHÔNG có tính giao hoán (ví dụ $T\\Rightarrow F$ là $F$, còn $F\\Rightarrow T$ là $T$)."
+    explanation: "Slide trang 13: Phép hội $\\wedge$ và phép tuyển $\\vee$ có tính giao hoán, kết hợp và phân phối lẫn nhau ([[OPT:0]], [[OPT:1]], [[OPT:2]] đều đúng). [[OPT:3]] sai vì phép kéo theo $\\Rightarrow$ KHÔNG có tính giao hoán (ví dụ $T\\Rightarrow F$ là $F$, còn $F\\Rightarrow T$ là $T$)."
   },
   {
     id: "c2a_014",
@@ -238,7 +238,7 @@ window.QUIZ_DATA.chuong2a = [
       "Khi $G$ và $H$ chứa đúng cùng một tập hợp biến mệnh đề"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 21 định nghĩa: $H$ là hệ quả logic của $G$ nếu mọi mô hình (minh họa làm đúng) của $G$ đều làm $H$ đúng. Phương án B quá yếu (chỉ là tính nhất quán/thỏa được đồng thời); C là điều kiện vững chắc của riêng $H$."
+    explanation: "Slide trang 21 định nghĩa: $H$ là hệ quả logic của $G$ nếu mọi mô hình (minh họa làm đúng) của $G$ đều làm $H$ đúng. Phương án [[OPT:1]] quá yếu (chỉ là tính nhất quán/thỏa được đồng thời); [[OPT:2]] là điều kiện vững chắc của riêng $H$."
   },
   {
     id: "c2a_015",
@@ -256,7 +256,7 @@ window.QUIZ_DATA.chuong2a = [
       "Phủ định giả thiết: Từ $\\alpha \\Rightarrow \\beta$ và $\\neg \\alpha$ suy ra $\\neg \\beta$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 24–25: Loại trừ và, Nhập đề hoặc và Luật bắc cầu đều đúng đắn. Còn D (khẳng định hệ quả) và E (phủ định giả thiết) là hai ngụy biện kinh điển: khi $\\alpha=F, \\beta=T$ thì $\\alpha\\Rightarrow\\beta$ đúng và $\\beta$ đúng (hoặc $\\neg\\alpha$ đúng) nhưng $\\alpha$ sai (hoặc $\\neg\\beta$ sai)!"
+    explanation: "Slide trang 24–25: Loại trừ và, Nhập đề hoặc và Luật bắc cầu đều đúng đắn. Còn [[OPT:3]] (khẳng định hệ quả) và [[OPT:4]] (phủ định giả thiết) là hai ngụy biện kinh điển: khi $\\alpha=F, \\beta=T$ thì $\\alpha\\Rightarrow\\beta$ đúng và $\\beta$ đúng (hoặc $\\neg\\alpha$ đúng) nhưng $\\alpha$ sai (hoặc $\\neg\\beta$ sai)!"
   },
   {
     id: "c2a_016",
@@ -389,7 +389,7 @@ window.QUIZ_DATA.chuong2a = [
       "$(P \\vee Q) \\Rightarrow (P \\wedge Q)$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Kiểm tra: (A) $P\\wedge Q$ đúng thì $P$ chắc chắn đúng -> vững chắc. (B) $\\neg P$ đúng tức $P$ sai, khi đó $P\\Rightarrow Q$ luôn đúng -> vững chắc. (C) $\\neg(P\\Rightarrow Q) \\equiv P \\wedge \\neg Q$, từ đó kéo theo $\\neg Q$ luôn đúng -> vững chắc. (D) sai khi $P=T, Q=F$."
+    explanation: "Kiểm tra: ([[OPT:0]]) $P\\wedge Q$ đúng thì $P$ chắc chắn đúng -> vững chắc. ([[OPT:1]]) $\\neg P$ đúng tức $P$ sai, khi đó $P\\Rightarrow Q$ luôn đúng -> vững chắc. ([[OPT:2]]) $\\neg(P\\Rightarrow Q) \\equiv P \\wedge \\neg Q$, từ đó kéo theo $\\neg Q$ luôn đúng -> vững chắc. ([[OPT:3]]) sai khi $P=T, Q=F$."
   },
   {
     id: "c2a_024",
@@ -423,7 +423,7 @@ window.QUIZ_DATA.chuong2a = [
       "$Q \\Rightarrow (P \\wedge R)$"
     ],
     correctAnswers: [0, 1],
-    explanation: "Thay $P=F, Q=T, R=F$: (A) $(F\\wedge T) \\vee \\neg F = F \\vee T = T$; (B) $F \\Rightarrow (T \\wedge F) = F \\Rightarrow F = T$. Còn (C) $(F\\vee F)\\wedge T = F$ và (D) $T \\Rightarrow F = F$ đều sai trong $\\mathcal{I}$."
+    explanation: "Thay $P=F, Q=T, R=F$: ([[OPT:0]]) $(F\\wedge T) \\vee \\neg F = F \\vee T = T$; ([[OPT:1]]) $F \\Rightarrow (T \\wedge F) = F \\Rightarrow F = T$. Còn ([[OPT:2]]) $(F\\vee F)\\wedge T = F$ và ([[OPT:3]]) $T \\Rightarrow F = F$ đều sai trong $\\mathcal{I}$."
   },
   {
     id: "c2a_026",
@@ -440,7 +440,7 @@ window.QUIZ_DATA.chuong2a = [
       "$(P \\Rightarrow Q) \\Rightarrow (Q \\Rightarrow P)$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "(A) $\\neg(P\\Rightarrow Q) \\equiv P\\wedge\\neg Q \\implies P$ đúng. (B) $\\neg P\\wedge(P\\vee Q) \\equiv (\\neg P\\wedge P)\\vee(\\neg P\\wedge Q) \\equiv \\neg P\\wedge Q \\implies Q$ đúng. (C) là tính bắc cầu của phép kéo theo -> vững chắc. (D) sai khi $P=F, Q=T$ (vế trái $T$, vế phải $F$)."
+    explanation: "([[OPT:0]]) $\\neg(P\\Rightarrow Q) \\equiv P\\wedge\\neg Q \\implies P$ đúng. ([[OPT:1]]) $\\neg P\\wedge(P\\vee Q) \\equiv (\\neg P\\wedge P)\\vee(\\neg P\\wedge Q) \\equiv \\neg P\\wedge Q \\implies Q$ đúng. ([[OPT:2]]) là tính bắc cầu của phép kéo theo -> vững chắc. ([[OPT:3]]) sai khi $P=F, Q=T$ (vế trái $T$, vế phải $F$)."
   },
   {
     id: "c2a_027",
@@ -458,7 +458,7 @@ window.QUIZ_DATA.chuong2a = [
       "$(P \\Leftrightarrow Q) \\equiv (P \\Rightarrow Q) \\wedge (\\neg P \\Rightarrow \\neg Q)$"
     ],
     correctAnswers: [0, 1, 2, 4],
-    explanation: "Kiểm tra: $\\neg P \\Leftrightarrow Q$ đúng khi $P, Q$ trái dấu, trùng với $P\\Leftrightarrow \\neg Q$ (A đúng) và trùng với $\\neg(P\\Leftrightarrow Q)$ (B và C đúng). Ngoài ra $\\neg P\\Rightarrow \\neg Q \\equiv Q\\Rightarrow P$, nên E đúng. D sai vì $\\neg P \\Leftrightarrow \\neg Q \\equiv P \\Leftrightarrow Q$ (cùng dấu chứ không phải trái dấu)."
+    explanation: "Kiểm tra: $\\neg P \\Leftrightarrow Q$ đúng khi $P, Q$ trái dấu, trùng với $P\\Leftrightarrow \\neg Q$ ([[OPT:0]] đúng) và trùng với $\\neg(P\\Leftrightarrow Q)$ ([[OPT:1]] và [[OPT:2]] đúng). Ngoài ra $\\neg P\\Rightarrow \\neg Q \\equiv Q\\Rightarrow P$, nên [[OPT:4]] đúng. [[OPT:3]] sai vì $\\neg P \\Leftrightarrow \\neg Q \\equiv P \\Leftrightarrow Q$ (cùng dấu chứ không phải trái dấu)."
   },
   {
     id: "c2a_028",
@@ -543,7 +543,7 @@ window.QUIZ_DATA.chuong2a = [
       "Giải (4) và (7) $\\to A \\vee \\neg P$"
     ],
     correctAnswers: [0],
-    explanation: "Nhánh (1)+(7)+(4) chỉ ra $\\neg B$ và dừng vì không có $B$ trong KB (B sai ở chỗ kết luận $\\neg B = \\text{False}$!). Nhánh đúng là (2)+(7) $\\to \\neg C\\vee \\neg D$ (8); (8)+(6) $\\to \\neg C$ (9); (9)+(3) $\\to \\neg E$ (10); (10)+(5) $\\to \\text{False}$ (mâu thuẫn!)."
+    explanation: "Nhánh (1)+(7)+(4) chỉ ra $\\neg B$ và dừng vì không có $B$ trong KB ([[OPT:1]] sai ở chỗ kết luận $\\neg B = \\text{False}$!). Nhánh đúng là (2)+(7) $\\to \\neg C\\vee \\neg D$ (8); (8)+(6) $\\to \\neg C$ (9); (9)+(3) $\\to \\neg E$ (10); (10)+(5) $\\to \\text{False}$ (mâu thuẫn!)."
   },
   {
     id: "c2a_033",
@@ -577,7 +577,7 @@ window.QUIZ_DATA.chuong2a = [
       "Công thức $(P \\wedge \\neg P) \\Rightarrow Q$ là **vững chắc (valid)**"
     ],
     correctAnswers: [0, 1, 3],
-    explanation: "(A) $(P\\Rightarrow Q)$ sai khi $P=T, Q=F$; nhưng vế $P\\wedge\\neg Q$ chỉ đúng khi $P=T, Q=F$ $\\implies$ hai vế không bao giờ cùng đúng -> không thỏa được. (B) Nếu $P\\Rightarrow Q$ sai ($P=T, Q=F$) thì $Q\\Rightarrow P$ ($F\\Rightarrow T$) lại đúng $\\implies$ luôn đúng trong mọi minh họa -> vững chắc. (D) $P\\wedge\\neg P$ luôn sai nên phép kéo theo luôn đúng -> vững chắc. (C) sai vì $P\\Leftrightarrow Q$ sai khi $P=T, Q=F$."
+    explanation: "([[OPT:0]]) $(P\\Rightarrow Q)$ sai khi $P=T, Q=F$; nhưng vế $P\\wedge\\neg Q$ chỉ đúng khi $P=T, Q=F$ $\\implies$ hai vế không bao giờ cùng đúng -> không thỏa được. ([[OPT:1]]) Nếu $P\\Rightarrow Q$ sai ($P=T, Q=F$) thì $Q\\Rightarrow P$ ($F\\Rightarrow T$) lại đúng $\\implies$ luôn đúng trong mọi minh họa -> vững chắc. ([[OPT:3]]) $P\\wedge\\neg P$ luôn sai nên phép kéo theo luôn đúng -> vững chắc. ([[OPT:2]]) sai vì $P\\Leftrightarrow Q$ sai khi $P=T, Q=F$."
   },
   {
     id: "c2a_035",

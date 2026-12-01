@@ -99,7 +99,7 @@ window.QUIZ_DATA.chuong2b = [
       "Từ $\\alpha$ suy ra $\\exists x\\, \\text{SUBST}(\\{g/x\\}, \\alpha)$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 29–31 (`2_Predicate Logic`): Loại trừ tồn tại thay $x$ bằng một hằng mới chưa xuất hiện trong KB (gọi là hằng Skolem $k$ hoặc $C$). Nếu dùng hằng đã có trong KB sẽ gây suy diễn sai. B/C nhầm với Loại trừ phổ quát; D là Nhập đề tồn tại."
+    explanation: "Slide trang 29–31 (`2_Predicate Logic`): Loại trừ tồn tại thay $x$ bằng một hằng mới chưa xuất hiện trong KB (gọi là hằng Skolem $k$ hoặc $C$). Nếu dùng hằng đã có trong KB sẽ gây suy diễn sai. [[OPT:1]]/[[OPT:2]] nhầm với Loại trừ phổ quát; [[OPT:3]] là Nhập đề tồn tại."
   },
   {
     id: "c2b_007",
@@ -184,7 +184,7 @@ window.QUIZ_DATA.chuong2b = [
       "Suy diễn lùi bắt buộc phải sinh ra toàn bộ mọi hệ quả có thể của KB trước khi kiểm tra mục tiêu"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 38–45: Suy diễn tiến mang tính hướng dữ liệu (data-driven) và chỉ sinh hệ quả đúng của KB. Suy diễn lùi mang tính hướng mục tiêu (goal-driven), đi ngược từ câu truy vấn về các sự kiện gốc nên tránh sinh các sự kiện dư thừa (D sai)."
+    explanation: "Slide trang 38–45: Suy diễn tiến mang tính hướng dữ liệu (data-driven) và chỉ sinh hệ quả đúng của KB. Suy diễn lùi mang tính hướng mục tiêu (goal-driven), đi ngược từ câu truy vấn về các sự kiện gốc nên tránh sinh các sự kiện dư thừa ([[OPT:3]] sai)."
   },
   {
     id: "c2b_012",
@@ -235,7 +235,7 @@ window.QUIZ_DATA.chuong2b = [
       "Nếu không chuẩn hóa tên biến ở Bước 9, phép giải có thể bị kẹt do cùng một tên biến $x$ đại diện cho hai phạm vi độc lập"
     ],
     correctAnswers: [0, 1, 3],
-    explanation: "Slide trang 57–59: Bước 4 chuẩn hóa để mỗi lượng tử có biến riêng. Bước 9 chuẩn hóa sau khi tách các câu tuyển để mỗi clause có biến riêng vì $\\forall x(A(x)\\wedge B(x)) \\equiv \\forall x A(x) \\wedge \\forall y B(y)$. C sai vì biến phổ quát vẫn là biến."
+    explanation: "Slide trang 57–59: Bước 4 chuẩn hóa để mỗi lượng tử có biến riêng. Bước 9 chuẩn hóa sau khi tách các câu tuyển để mỗi clause có biến riêng vì $\\forall x(A(x)\\wedge B(x)) \\equiv \\forall x A(x) \\wedge \\forall y B(y)$. [[OPT:2]] sai vì biến phổ quát vẫn là biến."
   },
   {
     id: "c2b_015",
@@ -303,7 +303,7 @@ window.QUIZ_DATA.chuong2b = [
       "Mỗi hàm $f$ trong logic vị từ có thể nhận nhiều giá trị đầu ra khác nhau cho cùng một đầu vào"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 9–14 (`2_Predicate Logic`): Hàm là trường hợp riêng của quan hệ mà với mỗi đầu vào ta có một giá trị duy nhất (nên D sai). Vị từ 0 biến là ký hiệu mệnh đề; hạng thức/công thức không chứa biến lần lượt là hạng thức cụ thể và công thức cụ thể."
+    explanation: "Slide trang 9–14 (`2_Predicate Logic`): Hàm là trường hợp riêng của quan hệ mà với mỗi đầu vào ta có một giá trị duy nhất (nên [[OPT:3]] sai). Vị từ 0 biến là ký hiệu mệnh đề; hạng thức/công thức không chứa biến lần lượt là hạng thức cụ thể và công thức cụ thể."
   },
   {
     id: "c2b_019",
@@ -354,7 +354,7 @@ window.QUIZ_DATA.chuong2b = [
       "$(P \\vee Q) \\vee R \\equiv P \\vee Q \\vee R$"
     ],
     correctAnswers: [0, 1, 3],
-    explanation: "Slide trang 58: Ở Bước 7 đưa về CNF, ta cần sắp xếp phép $\\wedge$ ra ngoài, phép $\\vee$ vào trong: $(P\\wedge Q)\\vee R \\equiv (P\\vee R)\\wedge (Q\\vee R)$ và kết hợp $(P\\vee Q)\\vee R \\equiv P\\vee Q\\vee R$. Phương án C phân phối $\\wedge$ qua $\\vee$ là chuyển sang DNF, ngược mục tiêu CNF."
+    explanation: "Slide trang 58: Ở Bước 7 đưa về CNF, ta cần sắp xếp phép $\\wedge$ ra ngoài, phép $\\vee$ vào trong: $(P\\wedge Q)\\vee R \\equiv (P\\vee R)\\wedge (Q\\vee R)$ và kết hợp $(P\\vee Q)\\vee R \\equiv P\\vee Q\\vee R$. Phương án [[OPT:2]] phân phối $\\wedge$ qua $\\vee$ là chuyển sang DNF, ngược mục tiêu CNF."
   },
   {
     id: "c2b_022",
@@ -371,7 +371,7 @@ window.QUIZ_DATA.chuong2b = [
       "Chuẩn hóa tên biến sao cho mỗi clause có tên biến riêng biệt"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Các lỗi hay gặp: (A) quên phủ định câu truy vấn nên không tạo được phản chứng; (B) dùng trùng hằng Skolem cho hai tồn tại khác nhau sẽ ép chúng là cùng một đối tượng; (C) phép giải chỉ triệt tiêu một cặp literal đối ngẫu ($L$ và $\\neg L'$) hợp nhất được. Còn (D) là thao tác ĐÚNG và cần thiết (Bước 9)."
+    explanation: "Các lỗi hay gặp: ([[OPT:0]]) quên phủ định câu truy vấn nên không tạo được phản chứng; ([[OPT:1]]) dùng trùng hằng Skolem cho hai tồn tại khác nhau sẽ ép chúng là cùng một đối tượng; ([[OPT:2]]) phép giải chỉ triệt tiêu một cặp literal đối ngẫu ($L$ và $\\neg L'$) hợp nhất được. Còn ([[OPT:3]]) là thao tác ĐÚNG và cần thiết (Bước 9)."
   },
   // --- EXERCISE QUESTIONS (23: c2b_023 .. c2b_045) ---
   {
@@ -406,7 +406,7 @@ window.QUIZ_DATA.chuong2b = [
       "$\\forall x\\, (Poisonous(x) \\Rightarrow Mushroom(x) \\wedge Red(x))$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 24: câu 4 là $\\forall x\\,(Mushroom(x) \\wedge Red(x) \\Rightarrow Poisonous(x))$. B sai vì khẳng định mọi vật trên đời đều là nấm đỏ có độc; C dùng sai lượng từ $\\exists$; D đảo ngược chiều kéo theo."
+    explanation: "Slide trang 24: câu 4 là $\\forall x\\,(Mushroom(x) \\wedge Red(x) \\Rightarrow Poisonous(x))$. [[OPT:1]] sai vì khẳng định mọi vật trên đời đều là nấm đỏ có độc; [[OPT:2]] dùng sai lượng từ $\\exists$; [[OPT:3]] đảo ngược chiều kéo theo."
   },
   {
     id: "c2b_025",
@@ -509,7 +509,7 @@ window.QUIZ_DATA.chuong2b = [
       "$\\text{UNIFY}(Know(\\text{Nam}, x),\\; Know(\\text{An}, y)) = \\{x / y\\}$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 36: (A) thế $x$ bằng hằng `Bắc`; (B) thế $y$ bằng `Nam` nên `MotherOf(y)` thành `MotherOf(Nam)`, từ đó $x$ thế bằng `MotherOf(Nam)`; (C) MGU là $\\{y/\\text{Nam}, x/z\\}$. Phương án D không thể hợp nhất vì hai hằng `Nam` và `An` khác nhau."
+    explanation: "Slide trang 36: ([[OPT:0]]) thế $x$ bằng hằng `Bắc`; ([[OPT:1]]) thế $y$ bằng `Nam` nên `MotherOf(y)` thành `MotherOf(Nam)`, từ đó $x$ thế bằng `MotherOf(Nam)`; ([[OPT:2]]) MGU là $\\{y/\\text{Nam}, x/z\\}$. Phương án [[OPT:3]] không thể hợp nhất vì hai hằng `Nam` và `An` khác nhau."
   },
   {
     id: "c2b_031",
@@ -577,7 +577,7 @@ window.QUIZ_DATA.chuong2b = [
       "Giải trực tiếp (1) và (3) thu được $N(a)$ mà không cần qua $H(a)$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Theo chuỗi phép giải chuẩn: (4) + (5) $\\{z/a\\} \\to H(a)$ (6); (6) + (1) $\\{x/a\\} \\to N(a)$ (7); (3) + (2) $\\{y/a\\} \\to \\neg N(a)$ (8); (7) + (8) $\\to \\text{False}$. D sai vì (1) chứa $\\neg H(x)$ còn (3) là $M(a)$."
+    explanation: "Theo chuỗi phép giải chuẩn: (4) + (5) $\\{z/a\\} \\to H(a)$ (6); (6) + (1) $\\{x/a\\} \\to N(a)$ (7); (3) + (2) $\\{y/a\\} \\to \\neg N(a)$ (8); (7) + (8) $\\to \\text{False}$. [[OPT:3]] sai vì (1) chứa $\\neg H(x)$ còn (3) là $M(a)$."
   },
   {
     id: "c2b_035",
@@ -594,7 +594,7 @@ window.QUIZ_DATA.chuong2b = [
       "Phủ định câu truy vấn là $\\exists x\\,(\\neg N(x) \\vee B(x))$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Truy vấn: $\\exists x\\,(N(x)\\wedge\\neg B(x))$. Phủ định: $\\forall z\\,(\\neg N(z)\\vee B(z))$, clause là $\\neg N(z)\\vee B(z)$ (D sai vì giữ $\\exists$). Từ $L(k)$ giải ra $\\neg C(k)$ rồi ra $\\neg B(k)$; từ $N(k)$ giải với $\\neg N(z)\\vee B(z)$ ra $B(k)$; cuối cùng $\\text{False}$."
+    explanation: "Truy vấn: $\\exists x\\,(N(x)\\wedge\\neg B(x))$. Phủ định: $\\forall z\\,(\\neg N(z)\\vee B(z))$, clause là $\\neg N(z)\\vee B(z)$ ([[OPT:3]] sai vì giữ $\\exists$). Từ $L(k)$ giải ra $\\neg C(k)$ rồi ra $\\neg B(k)$; từ $N(k)$ giải với $\\neg N(z)\\vee B(z)$ ra $B(k)$; cuối cùng $\\text{False}$."
   },
   {
     id: "c2b_036",
@@ -628,7 +628,7 @@ window.QUIZ_DATA.chuong2b = [
       "Giải trực tiếp (1) và (3) để loại bỏ $BS(x)$ thu được $YK(x) \\vee SC(x)$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Phủ định của $Q$ cho clause (5) $\\neg YK(z)\\vee \\neg SC(z)\\vee \\neg TP(z)$. Từ $BS(An)$ giải với (1) ra $YK(An)$, giải với (3) ra $SC(An)$, sau đó giải tiếp với (5) và $TP(An)$ ra $\\text{False}$. D sai vì cả (1) và (3) đều chứa $\\neg BS$ cùng dấu âm."
+    explanation: "Phủ định của $Q$ cho clause (5) $\\neg YK(z)\\vee \\neg SC(z)\\vee \\neg TP(z)$. Từ $BS(An)$ giải với (1) ra $YK(An)$, giải với (3) ra $SC(An)$, sau đó giải tiếp với (5) và $TP(An)$ ra $\\text{False}$. [[OPT:3]] sai vì cả (1) và (3) đều chứa $\\neg BS$ cùng dấu âm."
   },
   {
     id: "c2b_038",
@@ -662,7 +662,7 @@ window.QUIZ_DATA.chuong2b = [
       "Câu truy vấn trên không thể suy ra từ KB vì KB không nhắc tới từ \"người thông minh không đi học\""
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Cả suy diễn tiến (Câu 2.5) và phép giải phản chứng (Câu 2.6) đều chứng minh được câu truy vấn là hệ quả logic của KB qua cầu nối `VanHoa`. D sai vì vai trò của suy diễn là rút ra tri thức mới từ KB."
+    explanation: "Cả suy diễn tiến (Câu 2.5) và phép giải phản chứng (Câu 2.6) đều chứng minh được câu truy vấn là hệ quả logic của KB qua cầu nối `VanHoa`. [[OPT:3]] sai vì vai trò của suy diễn là rút ra tri thức mới từ KB."
   },
   {
     id: "c2b_040",
@@ -696,7 +696,7 @@ window.QUIZ_DATA.chuong2b = [
       "$\\exists x\\, (Mushroom(x) \\wedge Red(x) \\wedge \\neg Poisonous(x))$"
     ],
     correctAnswers: [0, 1],
-    explanation: "Slide trang 24 (câu 5): $\\forall x\\,(Mushroom(x)\\wedge Red(x)\\Rightarrow \\neg Poisonous(x))$ tương đương logic với $\\neg\\exists x\\,(Mushroom(x)\\wedge Red(x)\\wedge Poisonous(x))$ (\"Không tồn tại cây nấm đỏ nào có độc\"). C chỉ có nghĩa \"Không phải mọi cây nấm đỏ đều độc\" (vẫn có thể có vài cây độc), còn D chỉ nói \"Có ít nhất một cây nấm đỏ không độc\"."
+    explanation: "Slide trang 24 (câu 5): $\\forall x\\,(Mushroom(x)\\wedge Red(x)\\Rightarrow \\neg Poisonous(x))$ tương đương logic với $\\neg\\exists x\\,(Mushroom(x)\\wedge Red(x)\\wedge Poisonous(x))$ (\"Không tồn tại cây nấm đỏ nào có độc\"). [[OPT:2]] chỉ có nghĩa \"Không phải mọi cây nấm đỏ đều độc\" (vẫn có thể có vài cây độc), còn [[OPT:3]] chỉ nói \"Có ít nhất một cây nấm đỏ không độc\"."
   },
   {
     id: "c2b_042",
@@ -713,7 +713,7 @@ window.QUIZ_DATA.chuong2b = [
       "$\\exists x\\, (Student(x) \\wedge \\neg Pass(x) \\wedge \\forall y\\, (y \\neq x \\wedge Pass(y)))$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 24 (câu 8): Phải tồn tại một học sinh $x$ không qua (`Student(x) ∧ ¬Pass(x)`) VÀ mọi học sinh $y$ khác $x$ đều phải qua (`∀y (Student(y) ∧ (y ≠ x) ⇒ Pass(y))`). B chỉ nói có ít nhất một học sinh trượt; D thiếu điều kiện `Student(y) ⇒` ở $\\forall y$."
+    explanation: "Slide trang 24 (câu 8): Phải tồn tại một học sinh $x$ không qua (`Student(x) ∧ ¬Pass(x)`) VÀ mọi học sinh $y$ khác $x$ đều phải qua (`∀y (Student(y) ∧ (y ≠ x) ⇒ Pass(y))`). [[OPT:1]] chỉ nói có ít nhất một học sinh trượt; [[OPT:3]] thiếu điều kiện `Student(y) ⇒` ở $\\forall y$."
   },
   {
     id: "c2b_043",

@@ -2,7 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "nmai_quiz_progress_v1";
-  const SESSION_STORAGE_KEY = "nmai_quiz_active_session_v1";
+  const SESSIONS_STORAGE_KEY = "nmai_quiz_sessions_v1";
+  const LEGACY_SESSION_KEY = "nmai_quiz_active_session_v1";
   const SCHEME_KEY = "color-scheme";
 
   const CHAPTER_META = [
@@ -53,9 +54,11 @@
   let progress = loadProgress();
 
   let currentView = "dashboard";
-  let session = null; // { mode: 'practice'|'exam', title, questions, index, selections: Map<id, number[]>, checked: Map<id, boolean>, timerSecondsLeft, timerId, startTime }
+  let session = null; // { key, mode: 'practice'|'exam', title, questions, index, selections: Map<id, number[]>, checked: Map<id, boolean>, hasTimer, timerSecondsLeft, timerId, startTime }
+  let savedSessions = loadSavedSessions();
   let lastExamResult = null;
   let pendingDialogCallback = null;
+  let pendingDialogAltCallback = null;
   let setupState = {
     countPreset: "50"
   };
@@ -139,12 +142,14 @@
     confirmDialog.addEventListener("close", () => {
       const val = confirmDialog.returnValue;
       confirmDialog.returnValue = "";
-      if (val === "confirm" && typeof pendingDialogCallback === "function") {
-        const cb = pendingDialogCallback;
-        pendingDialogCallback = null;
-        cb();
-      } else {
-        pendingDialogCallback = null;
+      const okCb = pendingDialogCallback;
+      const altCb = pendingDialogAltCallback;
+      pendingDialogCallback = null;
+      pendingDialogAltCallback = null;
+      if (val === "confirm" && typeof okCb === "function") {
+        okCb();
+      } else if (val === "alt" && typeof altCb === "function") {
+        altCb();
       }
     });
   }
@@ -159,7 +164,23 @@
     $("#confirm-dialog-title").textContent = title;
     $("#confirm-dialog-message").textContent = message;
     $("#confirm-dialog-ok").textContent = okLabel || "Xác nhận";
+    $("#confirm-dialog-alt")?.classList.add("hidden");
     pendingDialogCallback = onConfirm;
+    pendingDialogAltCallback = null;
+    confirmDialog.showModal();
+  }
+
+  function showChoiceDialog(title, message, okLabel, onConfirm, altLabel, onAlt) {
+    $("#confirm-dialog-title").textContent = title;
+    $("#confirm-dialog-message").textContent = message;
+    $("#confirm-dialog-ok").textContent = okLabel || "Tiếp tục";
+    const altBtn = $("#confirm-dialog-alt");
+    if (altBtn) {
+      altBtn.textContent = altLabel || "Làm mới từ đầu";
+      altBtn.classList.remove("hidden");
+    }
+    pendingDialogCallback = onConfirm;
+    pendingDialogAltCallback = onAlt;
     confirmDialog.showModal();
   }
 
@@ -203,35 +224,89 @@
     }
   }
 
-  function saveActiveSession() {
-    if (!session) {
-      clearActiveSession();
-      return;
-    }
+  function defaultSessionStore() {
+    return { runningKey: null, byKey: {} };
+  }
+
+  function loadSavedSessions() {
     try {
-      const payload = {
-        mode: session.mode,
-        title: session.title,
-        index: session.index,
-        startTime: session.startTime,
-        hasTimer: Boolean(session.hasTimer),
-        timerSecondsLeft: session.timerSecondsLeft,
-        lastSavedAt: Date.now(),
-        questions: session.questions.map((q) =>
-          Array.isArray(q.optionOrder) ? { id: q.id, optionOrder: q.optionOrder } : { id: q.id }
-        ),
-        selections: Object.fromEntries(session.selections),
-        checked: Object.fromEntries(session.checked)
-      };
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(payload));
+      const raw = localStorage.getItem(SESSIONS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          return {
+            runningKey: typeof parsed.runningKey === "string" ? parsed.runningKey : null,
+            byKey: parsed.byKey && typeof parsed.byKey === "object" ? parsed.byKey : {}
+          };
+        }
+      }
+      const legacyRaw = localStorage.getItem(LEGACY_SESSION_KEY);
+      if (legacyRaw) {
+        const legacy = JSON.parse(legacyRaw);
+        localStorage.removeItem(LEGACY_SESSION_KEY);
+        if (legacy && Array.isArray(legacy.questions) && legacy.questions.length > 0) {
+          const key = legacy.key || "legacy";
+          legacy.key = key;
+          const migrated = { runningKey: key, byKey: { [key]: legacy } };
+          localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(migrated));
+          return migrated;
+        }
+      }
+      return defaultSessionStore();
+    } catch {
+      return defaultSessionStore();
+    }
+  }
+
+  function saveSessionStore() {
+    try {
+      localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(savedSessions));
     } catch {
       // Ignore quota / blocked storage errors gracefully
     }
   }
 
-  function clearActiveSession() {
+  function serializeSession(s) {
+    return {
+      key: s.key || "default",
+      mode: s.mode,
+      title: s.title,
+      index: s.index,
+      startTime: s.startTime,
+      hasTimer: Boolean(s.hasTimer),
+      timerSecondsLeft: s.timerSecondsLeft,
+      lastSavedAt: Date.now(),
+      questions: s.questions.map((q) =>
+        Array.isArray(q.optionOrder) ? { id: q.id, optionOrder: q.optionOrder } : { id: q.id }
+      ),
+      selections: Object.fromEntries(s.selections),
+      checked: Object.fromEntries(s.checked)
+    };
+  }
+
+  function saveActiveSession({ running = true } = {}) {
+    if (!session) return;
+    const key = session.key || "default";
+    session.key = key;
+    savedSessions.byKey[key] = serializeSession(session);
+    savedSessions.runningKey = running ? key : null;
+    saveSessionStore();
+  }
+
+  function clearSessionByKey(key) {
+    if (!key) return;
+    delete savedSessions.byKey[key];
+    if (savedSessions.runningKey === key) {
+      savedSessions.runningKey = null;
+    }
+    saveSessionStore();
+  }
+
+  function clearAllSavedSessions() {
+    savedSessions = defaultSessionStore();
     try {
-      localStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(SESSIONS_STORAGE_KEY);
+      localStorage.removeItem(LEGACY_SESSION_KEY);
     } catch {
       // Ignore storage errors gracefully
     }
@@ -341,6 +416,19 @@
     return html;
   }
 
+  function formatExplanation(q) {
+    const raw = q?.explanation || "";
+    const letters = ["A", "B", "C", "D", "E", "F"];
+    const order = Array.isArray(q?.optionOrder) ? q.optionOrder : null;
+    const resolved = raw.replace(/\[\[OPT:(\d+)\]\]/g, (_, idxStr) => {
+      const origIdx = Number(idxStr);
+      const newIdx = order ? order.indexOf(origIdx) : origIdx;
+      const letterIdx = newIdx >= 0 ? newIdx : origIdx;
+      return letters[letterIdx] || String(letterIdx + 1);
+    });
+    return formatRichText(resolved);
+  }
+
   function formatInline(raw) {
     let escaped = escapeHtml(raw);
     escaped = escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -429,7 +517,78 @@
   }
 
   // ---------- Dashboard ----------
+  function renderResumeBanner() {
+    const wrap = $("#dash-resume-wrap");
+    const listEl = $("#dash-resume-list");
+    if (!wrap || !listEl) return;
+
+    const entries = Object.values(savedSessions.byKey)
+      .filter((s) => s && Array.isArray(s.questions) && s.questions.length > 0)
+      .sort((a, b) => (b.lastSavedAt || 0) - (a.lastSavedAt || 0));
+
+    if (entries.length === 0) {
+      wrap.classList.add("hidden");
+      listEl.innerHTML = "";
+      return;
+    }
+
+    wrap.classList.remove("hidden");
+    listEl.innerHTML = "";
+
+    for (const s of entries) {
+      const total = s.questions.length;
+      const curIdx = Number.isInteger(s.index) ? Math.min(Math.max(0, s.index), total - 1) : 0;
+      const answeredCount = s.selections && typeof s.selections === "object" ? Object.keys(s.selections).length : 0;
+      const modeTag = s.mode === "exam" ? "Thi thử" : "Luyện tập";
+      let timerText = "";
+      if (s.mode === "exam" && s.hasTimer && Number.isFinite(s.timerSecondsLeft)) {
+        const sec = Math.max(0, s.timerSecondsLeft);
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        timerText = ` • Còn ${mm}:${ss}`;
+      }
+
+      const row = document.createElement("div");
+      row.className = "stat-pill rounded-lg px-3.5 py-2.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5";
+      row.innerHTML = `
+        <div class="min-w-0 space-y-0.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-warning px-2 py-0.5 rounded-md text-[11px] font-semibold">${modeTag}</span>
+            <span class="text-sm font-semibold truncate">${escapeHtml(s.title || "Phiên đang làm")}</span>
+          </div>
+          <div class="text-xs text-muted tabular-nums">
+            Đang ở câu ${curIdx + 1}/${total} • ${answeredCount} câu đã chọn${timerText}
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-discard-session="${escapeHtml(s.key)}" class="btn-outline px-2.5 py-1.5 rounded-lg text-xs font-medium">
+            Bỏ phiên
+          </button>
+          <button type="button" data-resume-session="${escapeHtml(s.key)}" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">
+            Tiếp tục →
+          </button>
+        </div>
+      `;
+      listEl.appendChild(row);
+    }
+
+    $$("[data-resume-session]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        resumeSavedSession(btn.dataset.resumeSession);
+      });
+    });
+
+    $$("[data-discard-session]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearSessionByKey(btn.dataset.discardSession);
+        renderDashboard();
+      });
+    });
+  }
+
   function renderDashboard() {
+    renderResumeBanner();
+
     const total = allQuestions.length;
     const attemptedEntries = Object.entries(progress.attempted).filter(([id]) => questionsById.has(id));
     const doneCount = attemptedEntries.length;
@@ -462,12 +621,18 @@
       const row = document.createElement("div");
       row.className = "chapter-row rounded-xl px-4 py-3.5 sm:px-5 border flex flex-col lg:flex-row lg:items-center justify-between gap-3.5";
       const cleanTitle = meta.title.replace(/^Chương [^:]+:\s*/, "");
+      const pausedCh = savedSessions.byKey[`practice:ch:${meta.chapter}`];
+      const pausedBadge =
+        pausedCh && Array.isArray(pausedCh.questions) && pausedCh.questions.length > 0
+          ? `<span class="badge-warning px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums">Đang dở: ${Math.min((pausedCh.index || 0) + 1, pausedCh.questions.length)}/${pausedCh.questions.length}</span>`
+          : "";
       row.innerHTML = `
         <div class="min-w-0 flex-1 space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span class="badge-subtle px-2 py-0.5 rounded-md text-[11px] font-semibold tabular-nums">${formatChapterLabel(meta.chapter)}</span>
             <h3 class="font-semibold text-sm sm:text-[15px] leading-snug truncate">${escapeHtml(cleanTitle)}</h3>
             <span class="text-xs text-muted tabular-nums">· ${chTotal} câu</span>
+            ${pausedBadge}
           </div>
           <p class="text-xs text-muted truncate">${escapeHtml(meta.subtitle)}</p>
         </div>
@@ -541,32 +706,40 @@
   }
 
   function startFilteredPractice(chapterId, onlyUndone) {
-    const cat = $("#filter-category").value;
-    const diff = $("#filter-difficulty").value;
-    const type = $("#filter-type").value;
-    const doShuffleQ = $("#filter-shuffle").checked;
-    const doShuffleOpt = $("#filter-shuffle-options")?.checked || false;
+    const key = onlyUndone
+      ? `practice:undone:${chapterId || "all"}`
+      : chapterId
+        ? `practice:ch:${chapterId}`
+        : "practice:all";
 
-    const list = allQuestions.filter((q) => {
-      if (chapterId && String(q.chapter) !== String(chapterId)) return false;
-      if (cat !== "all" && q.category !== cat) return false;
-      if (diff !== "all" && q.difficulty !== diff) return false;
-      if (type !== "all" && q.type !== type) return false;
-      if (onlyUndone && progress.attempted[q.id]) return false;
-      return true;
+    startOrPromptResume(key, () => {
+      const cat = $("#filter-category").value;
+      const diff = $("#filter-difficulty").value;
+      const type = $("#filter-type").value;
+      const doShuffleQ = $("#filter-shuffle").checked;
+      const doShuffleOpt = $("#filter-shuffle-options")?.checked || false;
+
+      const list = allQuestions.filter((q) => {
+        if (chapterId && String(q.chapter) !== String(chapterId)) return false;
+        if (cat !== "all" && q.category !== cat) return false;
+        if (diff !== "all" && q.difficulty !== diff) return false;
+        if (type !== "all" && q.type !== type) return false;
+        if (onlyUndone && progress.attempted[q.id]) return false;
+        return true;
+      });
+
+      if (list.length === 0) {
+        showConfirm("Không tìm thấy câu hỏi", "Không có câu hỏi nào khớp với bộ lọc hiện tại. Hãy nới lỏng bộ lọc và thử lại.", "Đóng", null);
+        return;
+      }
+
+      const prepared = prepareSessionQuestions(list, {
+        shuffleQuestions: doShuffleQ,
+        shuffleOptions: doShuffleOpt
+      });
+      const title = chapterId ? `Luyện tập ${formatChapterLabel(chapterId)}` : "Luyện tập Tổng hợp";
+      beginSession({ key, mode: "practice", title, questions: prepared, durationMinutes: 0 });
     });
-
-    if (list.length === 0) {
-      showConfirm("Không tìm thấy câu hỏi", "Không có câu hỏi nào khớp với bộ lọc hiện tại. Hãy nới lỏng bộ lọc và thử lại.", "Đóng", null);
-      return;
-    }
-
-    const prepared = prepareSessionQuestions(list, {
-      shuffleQuestions: doShuffleQ,
-      shuffleOptions: doShuffleOpt
-    });
-    const title = chapterId ? `Luyện tập ${formatChapterLabel(chapterId)}` : "Luyện tập Tổng hợp";
-    beginSession({ mode: "practice", title, questions: prepared, durationMinutes: 0 });
   }
 
   // ---------- Exam / Quiz Setup Logic ----------
@@ -668,10 +841,22 @@
     }
   }
 
-  function clearAndEndSession() {
+  function pauseActiveSession() {
+    if (!session) return;
+    saveActiveSession({ running: false });
     stopTimer();
     session = null;
-    clearActiveSession();
+  }
+
+  function clearAndEndSession() {
+    const key = session?.key;
+    stopTimer();
+    session = null;
+    if (key) {
+      clearSessionByKey(key);
+    } else if (savedSessions.runningKey) {
+      clearSessionByKey(savedSessions.runningKey);
+    }
   }
 
   function goToQuestion(idx) {
@@ -715,13 +900,14 @@
       timerBox.classList.remove("flex");
     }
 
-    saveActiveSession();
+    saveActiveSession({ running: true });
     switchView("quiz");
     renderCurrentQuestion();
   }
 
-  function beginSession({ mode, title, questions, durationMinutes }) {
+  function beginSession({ key = "default", mode, title, questions, durationMinutes }) {
     mountSession({
+      key,
       mode,
       title,
       questions,
@@ -735,79 +921,114 @@
     });
   }
 
+  function buildSessionFromSaved(saved, { subtractElapsed = false } = {}) {
+    if (!saved || !Array.isArray(saved.questions) || saved.questions.length === 0) {
+      return null;
+    }
+    const mode = saved.mode === "exam" ? "exam" : "practice";
+    const rebuiltQuestions = [];
+    for (const item of saved.questions) {
+      const baseQ = item && typeof item.id === "string" ? questionsById.get(item.id) : null;
+      if (!baseQ) continue;
+      rebuiltQuestions.push(
+        Array.isArray(item.optionOrder) ? applyOptionOrder(baseQ, item.optionOrder) : baseQ
+      );
+    }
+    if (rebuiltQuestions.length === 0) {
+      return null;
+    }
+
+    const validQuestionIds = new Map(rebuiltQuestions.map((q) => [q.id, q]));
+    const selections = new Map();
+    if (saved.selections && typeof saved.selections === "object") {
+      for (const [id, arr] of Object.entries(saved.selections)) {
+        const q = validQuestionIds.get(id);
+        if (!q || !Array.isArray(arr)) continue;
+        const clean = arr.filter((i) => Number.isInteger(i) && i >= 0 && i < q.options.length);
+        if (clean.length > 0) selections.set(id, clean);
+      }
+    }
+
+    const checked = new Map();
+    if (mode === "practice" && saved.checked && typeof saved.checked === "object") {
+      for (const [id, flag] of Object.entries(saved.checked)) {
+        if (flag === true && validQuestionIds.has(id) && selections.has(id)) {
+          checked.set(id, true);
+        }
+      }
+    }
+
+    const hasTimer = mode === "exam" && Boolean(saved.hasTimer);
+    let timerSecondsLeft = Number.isFinite(saved.timerSecondsLeft) ? Math.max(0, saved.timerSecondsLeft) : 0;
+    if (hasTimer && subtractElapsed) {
+      const elapsedSinceSave = Math.max(0, Math.floor((Date.now() - (saved.lastSavedAt || Date.now())) / 1000));
+      timerSecondsLeft = Math.max(0, timerSecondsLeft - elapsedSinceSave);
+    }
+
+    const safeIndex = Number.isInteger(saved.index)
+      ? Math.min(Math.max(0, saved.index), rebuiltQuestions.length - 1)
+      : 0;
+
+    return {
+      key: typeof saved.key === "string" && saved.key ? saved.key : "default",
+      mode,
+      title: typeof saved.title === "string" && saved.title ? saved.title : "Phiên ôn tập đang làm",
+      questions: rebuiltQuestions,
+      index: safeIndex,
+      selections,
+      checked,
+      hasTimer,
+      timerSecondsLeft,
+      timerId: null,
+      startTime: Number.isFinite(saved.startTime) ? saved.startTime : Date.now()
+    };
+  }
+
+  function resumeSavedSession(key) {
+    const saved = savedSessions.byKey[key];
+    const built = buildSessionFromSaved(saved, { subtractElapsed: false });
+    if (!built) {
+      clearSessionByKey(key);
+      renderDashboard();
+      return;
+    }
+    mountSession(built);
+  }
+
+  function startOrPromptResume(key, createFreshFn) {
+    const saved = savedSessions.byKey[key];
+    const built = buildSessionFromSaved(saved, { subtractElapsed: false });
+    if (!built) {
+      if (saved) clearSessionByKey(key);
+      createFreshFn();
+      return;
+    }
+
+    const total = built.questions.length;
+    const answeredCount = built.selections.size;
+    showChoiceDialog(
+      "Tiếp tục phiên đang làm?",
+      `Bạn đang làm dở "${built.title}" ở câu ${built.index + 1}/${total} (${answeredCount} câu đã chọn). Bạn muốn tiếp tục từ chỗ cũ hay làm mới từ đầu?`,
+      `Tiếp tục (Câu ${built.index + 1})`,
+      () => mountSession(built),
+      "Làm mới từ đầu",
+      () => {
+        clearSessionByKey(key);
+        createFreshFn();
+      }
+    );
+  }
+
   function restoreActiveSession() {
-    try {
-      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-      if (!raw) return false;
-      const parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.questions) || parsed.questions.length === 0) {
-        clearActiveSession();
-        return false;
-      }
-
-      const mode = parsed.mode === "exam" ? "exam" : "practice";
-      const rebuiltQuestions = [];
-      for (const item of parsed.questions) {
-        const baseQ = item && typeof item.id === "string" ? questionsById.get(item.id) : null;
-        if (!baseQ) continue;
-        rebuiltQuestions.push(
-          Array.isArray(item.optionOrder) ? applyOptionOrder(baseQ, item.optionOrder) : baseQ
-        );
-      }
-
-      if (rebuiltQuestions.length === 0) {
-        clearActiveSession();
-        return false;
-      }
-
-      const validQuestionIds = new Map(rebuiltQuestions.map((q) => [q.id, q]));
-      const selections = new Map();
-      if (parsed.selections && typeof parsed.selections === "object") {
-        for (const [id, arr] of Object.entries(parsed.selections)) {
-          const q = validQuestionIds.get(id);
-          if (!q || !Array.isArray(arr)) continue;
-          const clean = arr.filter((i) => Number.isInteger(i) && i >= 0 && i < q.options.length);
-          if (clean.length > 0) selections.set(id, clean);
-        }
-      }
-
-      const checked = new Map();
-      if (mode === "practice" && parsed.checked && typeof parsed.checked === "object") {
-        for (const [id, flag] of Object.entries(parsed.checked)) {
-          if (flag === true && validQuestionIds.has(id) && selections.has(id)) {
-            checked.set(id, true);
-          }
-        }
-      }
-
-      const hasTimer = mode === "exam" && Boolean(parsed.hasTimer);
-      let timerSecondsLeft = Number.isFinite(parsed.timerSecondsLeft) ? Math.max(0, parsed.timerSecondsLeft) : 0;
-      if (hasTimer) {
-        const elapsedSinceSave = Math.max(0, Math.floor((Date.now() - (parsed.lastSavedAt || Date.now())) / 1000));
-        timerSecondsLeft = Math.max(0, timerSecondsLeft - elapsedSinceSave);
-      }
-
-      const safeIndex = Number.isInteger(parsed.index)
-        ? Math.min(Math.max(0, parsed.index), rebuiltQuestions.length - 1)
-        : 0;
-
-      mountSession({
-        mode,
-        title: typeof parsed.title === "string" && parsed.title ? parsed.title : "Phiên ôn tập đang làm",
-        questions: rebuiltQuestions,
-        index: safeIndex,
-        selections,
-        checked,
-        hasTimer,
-        timerSecondsLeft,
-        timerId: null,
-        startTime: Number.isFinite(parsed.startTime) ? parsed.startTime : Date.now()
-      });
-      return true;
-    } catch {
-      clearActiveSession();
+    const runningKey = savedSessions.runningKey;
+    if (!runningKey) return false;
+    const built = buildSessionFromSaved(savedSessions.byKey[runningKey], { subtractElapsed: true });
+    if (!built) {
+      clearSessionByKey(runningKey);
       return false;
     }
+    mountSession(built);
+    return true;
   }
 
   function updateTimerDisplay() {
@@ -971,7 +1192,7 @@
           ? `<span class="text-success">✓ Chính xác! Đáp án đúng: ${correctLabels}</span>`
           : `<span class="text-danger">✕ Chưa chính xác. Đáp án đúng: ${correctLabels}</span>`;
         const expTextEl = $("#q-explanation-text");
-        expTextEl.innerHTML = formatRichText(q.explanation);
+        expTextEl.innerHTML = formatExplanation(q);
         renderMath(expTextEl);
       } else {
         expBox.classList.add("hidden");
@@ -1210,7 +1431,7 @@
             .join("")}
         </ul>
         <div class="pt-2 border-t text-xs sm:text-sm leading-relaxed">
-          <strong>Giải thích:</strong> ${formatRichText(q.explanation)}
+          <strong>Giải thích:</strong> ${formatExplanation(q)}
         </div>
       `;
       listEl.appendChild(card);
@@ -1290,12 +1511,22 @@
   // ---------- Event Wiring ----------
   function confirmLeaveActiveSession(title, message, okLabel, onLeave) {
     if (session && session.mode === "exam") {
-      showConfirm(title, message, okLabel, () => {
-        clearAndEndSession();
-        onLeave();
-      });
+      showChoiceDialog(
+        title,
+        message,
+        okLabel,
+        () => {
+          pauseActiveSession();
+          onLeave();
+        },
+        "Hủy bài thi",
+        () => {
+          clearAndEndSession();
+          onLeave();
+        }
+      );
     } else {
-      clearAndEndSession();
+      pauseActiveSession();
       onLeave();
     }
   }
@@ -1305,9 +1536,9 @@
 
     $("#brand-home-btn").addEventListener("click", () => {
       confirmLeaveActiveSession(
-        "Thoát bài thi?",
-        "Bạn đang trong bài thi thử. Nếu thoát bây giờ, bài làm hiện tại sẽ không được chấm điểm.",
-        "Thoát",
+        "Tạm dừng hay hủy bài thi?",
+        "Bạn đang trong bài thi thử. Bạn có thể tạm dừng để làm tiếp từ Tổng quan sau, hoặc hủy bỏ bài thi này.",
+        "Tạm dừng & Thoát",
         () => switchView("dashboard")
       );
     });
@@ -1316,9 +1547,9 @@
       btn.addEventListener("click", () => {
         const target = btn.dataset.nav;
         confirmLeaveActiveSession(
-          "Thoát bài thi?",
-          "Bạn đang trong bài thi thử. Nếu chuyển trang, bài làm hiện tại sẽ bị hủy.",
-          "Chuyển trang",
+          "Tạm dừng hay hủy bài thi?",
+          "Bạn đang trong bài thi thử. Bạn có thể tạm dừng để làm tiếp từ Tổng quan sau, hoặc hủy bỏ bài thi này.",
+          "Tạm dừng & Chuyển",
           () => switchView(target)
         );
       });
@@ -1329,8 +1560,10 @@
     });
 
     $("#quick-exam-btn").addEventListener("click", () => {
-      const picked = shuffleArray(allQuestions).slice(0, Math.min(40, allQuestions.length));
-      beginSession({ mode: "exam", title: "Thi thử 40 câu (Chuẩn)", questions: picked, durationMinutes: 45 });
+      startOrPromptResume("exam:quick", () => {
+        const picked = shuffleArray(allQuestions).slice(0, Math.min(40, allQuestions.length));
+        beginSession({ key: "exam:quick", mode: "exam", title: "Thi thử 40 câu (Chuẩn)", questions: picked, durationMinutes: 45 });
+      });
     });
 
     $("#quick-custom-setup-btn")?.addEventListener("click", () => {
@@ -1338,18 +1571,22 @@
     });
 
     $("#quick-mistakes-btn").addEventListener("click", () => {
-      const list = allQuestions.filter((q) => progress.attempted[q.id] && !progress.attempted[q.id].correct);
-      if (list.length > 0) {
-        beginSession({ mode: "practice", title: "Ôn lại các câu làm sai", questions: shuffleArray(list), durationMinutes: 0 });
-      }
+      startOrPromptResume("practice:mistakes", () => {
+        const list = allQuestions.filter((q) => progress.attempted[q.id] && !progress.attempted[q.id].correct);
+        if (list.length > 0) {
+          beginSession({ key: "practice:mistakes", mode: "practice", title: "Ôn lại các câu làm sai", questions: shuffleArray(list), durationMinutes: 0 });
+        }
+      });
     });
 
     $("#quick-bookmarks-btn").addEventListener("click", () => {
-      const bmSet = new Set(progress.bookmarks);
-      const list = allQuestions.filter((q) => bmSet.has(q.id));
-      if (list.length > 0) {
-        beginSession({ mode: "practice", title: "Câu hỏi đã đánh dấu", questions: list, durationMinutes: 0 });
-      }
+      startOrPromptResume("practice:bookmarks", () => {
+        const bmSet = new Set(progress.bookmarks);
+        const list = allQuestions.filter((q) => bmSet.has(q.id));
+        if (list.length > 0) {
+          beginSession({ key: "practice:bookmarks", mode: "practice", title: "Câu hỏi đã đánh dấu", questions: list, durationMinutes: 0 });
+        }
+      });
     });
 
     $("#exam-setup-back-btn").addEventListener("click", () => switchView("dashboard"));
@@ -1429,6 +1666,7 @@
       const orderSuffix = orderMode === "random" ? "Ngẫu nhiên" : "Theo thứ tự";
 
       beginSession({
+        key: `setup:${sessionMode}`,
         mode: sessionMode,
         title: `${modePrefix} • ${scopeLabel} • ${orderSuffix}`,
         questions,
@@ -1438,9 +1676,9 @@
 
     $("#quiz-exit-btn").addEventListener("click", () => {
       confirmLeaveActiveSession(
-        "Thoát bài thi?",
-        "Bài thi hiện tại chưa được nộp. Bạn có chắc muốn thoát không?",
-        "Thoát",
+        "Tạm dừng hay hủy bài thi?",
+        "Bài thi hiện tại chưa được nộp. Bạn có thể tạm dừng để làm tiếp từ Tổng quan sau, hoặc hủy bỏ bài thi này.",
+        "Tạm dừng & Thoát",
         () => switchView("dashboard")
       );
     });
@@ -1506,7 +1744,7 @@
       if (!lastExamResult) return;
       const wrongQs = lastExamResult.items.filter((it) => !it.isCorrect).map((it) => it.question);
       if (wrongQs.length > 0) {
-        beginSession({ mode: "practice", title: "Làm lại các câu sai", questions: wrongQs, durationMinutes: 0 });
+        beginSession({ key: "practice:retry", mode: "practice", title: "Làm lại các câu sai", questions: wrongQs, durationMinutes: 0 });
       }
     });
 
@@ -1517,12 +1755,14 @@
     $("#reset-progress-btn").addEventListener("click", () => {
       showConfirm(
         "Xóa toàn bộ tiến độ?",
-        "Hành động này sẽ xóa toàn bộ lịch sử làm bài, số câu đã trả lời và danh sách đánh dấu khỏi trình duyệt.",
+        "Hành động này sẽ xóa toàn bộ lịch sử làm bài, các phiên đang làm dở, số câu đã trả lời và danh sách đánh dấu khỏi trình duyệt.",
         "Xóa tất cả",
         () => {
           progress = defaultProgress();
           saveProgress();
-          clearAndEndSession();
+          stopTimer();
+          session = null;
+          clearAllSavedSessions();
           renderStats();
           renderDashboard();
           announce("Đã xóa toàn bộ tiến độ ôn tập.");

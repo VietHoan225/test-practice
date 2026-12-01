@@ -15,7 +15,7 @@ window.QUIZ_DATA.chuong1 = [
       "Cảm nhận vs. Lập kế hoạch, và Logic vs. Xác suất"
     ],
     correctAnswers: [0],
-    explanation: "Bốn nhóm định nghĩa TTNT gồm: (1) Suy nghĩ như người, (2) Hành động như người, (3) Suy nghĩ hợp lý, (4) Hành động hợp lý — tức là phân theo 2 trục: Suy nghĩ/Hành động và Như người/Hợp lý. Các phương án B, C, D là phân loại của Học máy, Tìm kiếm và các lĩnh vực thành phần."
+    explanation: "Bốn nhóm định nghĩa TTNT gồm: (1) Suy nghĩ như người, (2) Hành động như người, (3) Suy nghĩ hợp lý, (4) Hành động hợp lý — tức là phân theo 2 trục: Suy nghĩ/Hành động và Như người/Hợp lý. Các phương án [[OPT:1]], [[OPT:2]], [[OPT:3]] là phân loại của Học máy, Tìm kiếm và các lĩnh vực thành phần."
   },
   {
     id: "c1_002",
@@ -66,7 +66,7 @@ window.QUIZ_DATA.chuong1 = [
       "Nút biên là nút đã bị loại bỏ do lặp; nút đóng là nút nằm trên đường đi tối ưu"
     ],
     correctAnswers: [0],
-    explanation: "Theo slide trang 11: khi mở rộng các trạng thái tạo ra cây tìm kiếm, các nút đang chờ mở rộng tiếp gọi là nút biên (nút mở), còn nút đã mở rộng gọi là nút đóng. Phương án B nhầm với nút bắt đầu/đích; C nhầm với nút lá/độ sâu tối đa; D mô tả sai bản chất danh sách đóng."
+    explanation: "Theo slide trang 11: khi mở rộng các trạng thái tạo ra cây tìm kiếm, các nút đang chờ mở rộng tiếp gọi là nút biên (nút mở), còn nút đã mở rộng gọi là nút đóng. Phương án [[OPT:1]] nhầm với nút bắt đầu/đích; [[OPT:2]] nhầm với nút lá/độ sâu tối đa; [[OPT:3]] mô tả sai bản chất danh sách đóng."
   },
   {
     id: "c1_005",
@@ -100,7 +100,7 @@ window.QUIZ_DATA.chuong1 = [
       "$b$: độ sâu cây; $d$: độ rẽ nhánh trung bình; $m$: số cung của đồ thị"
     ],
     correctAnswers: [0],
-    explanation: "Theo slide trang 14: $b$ là độ rẽ nhánh tối đa (branching factor) của cây tìm kiếm, $d$ là độ sâu của lời giải (nông nhất), $m$ là độ sâu tối đa của không gian trạng thái (có thể là $\\infty$). Các phương án B, C, D gán sai ý nghĩa tham số."
+    explanation: "Theo slide trang 14: $b$ là độ rẽ nhánh tối đa (branching factor) của cây tìm kiếm, $d$ là độ sâu của lời giải (nông nhất), $m$ là độ sâu tối đa của không gian trạng thái (có thể là $\\infty$). Các phương án [[OPT:1]], [[OPT:2]], [[OPT:3]] gán sai ý nghĩa tham số."
   },
   {
     id: "c1_007",
@@ -117,7 +117,7 @@ window.QUIZ_DATA.chuong1 = [
       "Luôn đảm bảo tốn ít bộ nhớ hơn tìm kiếm có thông tin"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 15 & 45: Tìm kiếm mù chỉ sử dụng thông tin trong phát biểu bài toán, không có hàm heuristic định hướng tới đích, bao gồm BFS, UCS, DFS, IDS. Phương án D sai vì BFS có bộ nhớ hàm mũ $O(b^d)$ tương tự trường hợp xấu nhất của A*."
+    explanation: "Slide trang 15 & 45: Tìm kiếm mù chỉ sử dụng thông tin trong phát biểu bài toán, không có hàm heuristic định hướng tới đích, bao gồm BFS, UCS, DFS, IDS. Phương án [[OPT:3]] sai vì BFS có bộ nhớ hàm mũ $O(b^d)$ tương tự trường hợp xấu nhất của A*."
   },
   {
     id: "c1_008",
@@ -134,7 +134,7 @@ window.QUIZ_DATA.chuong1 = [
       "Chọn nút có giá trị $h(n)$ nhỏ nhất, dùng hàng đợi ưu tiên"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 17 & 20: BFS chọn nút nông nhất trong tập biên và dùng hàng đợi FIFO (lấy nút ở đầu $O$, thêm $P(n)$ vào đuôi $O$). B mô tả DFS, C mô tả UCS, D mô tả Tìm kiếm tham lam."
+    explanation: "Slide trang 17 & 20: BFS chọn nút nông nhất trong tập biên và dùng hàng đợi FIFO (lấy nút ở đầu $O$, thêm $P(n)$ vào đuôi $O$). [[OPT:1]] mô tả DFS, [[OPT:2]] mô tả UCS, [[OPT:3]] mô tả Tìm kiếm tham lam."
   },
   {
     id: "c1_009",
@@ -151,7 +151,7 @@ window.QUIZ_DATA.chuong1 = [
       "Thời gian $O(b^{d/2})$, bộ nhớ $O(b^{d/2})$, luôn tối ưu"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 24: BFS có thời gian $1 + b + b^2 + \\dots + b^d = O(b^d)$, bộ nhớ $O(b^d)$ vì phải lưu toàn bộ cây biên. BFS chỉ tối ưu khi giá thành mỗi bước bằng nhau (ví dụ $c=1$), không tối ưu với trọng số cung bất kỳ. B nhầm bộ nhớ của IDS; C mô tả DFS; D mô tả Tìm kiếm hai hướng."
+    explanation: "Slide trang 24: BFS có thời gian $1 + b + b^2 + \\dots + b^d = O(b^d)$, bộ nhớ $O(b^d)$ vì phải lưu toàn bộ cây biên. BFS chỉ tối ưu khi giá thành mỗi bước bằng nhau (ví dụ $c=1$), không tối ưu với trọng số cung bất kỳ. [[OPT:1]] nhầm bộ nhớ của IDS; [[OPT:2]] mô tả DFS; [[OPT:3]] mô tả Tìm kiếm hai hướng."
   },
   {
     id: "c1_010",
@@ -168,7 +168,7 @@ window.QUIZ_DATA.chuong1 = [
       "Vì hàng đợi FIFO chỉ chứa được tối đa $b$ phần tử"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 21 & 40 giải thích rõ: đường đi đầu tiên BFS chạm tới một nút luôn có độ sâu nhỏ nhất (nông nhất), nên đường đi lặp tới nút đó không bao giờ tốt hơn về độ sâu; thêm nút lặp vào đuôi FIFO không cải thiện thứ tự duyệt mà gây lặp vô hạn. B, C, D đều sai."
+    explanation: "Slide trang 21 & 40 giải thích rõ: đường đi đầu tiên BFS chạm tới một nút luôn có độ sâu nhỏ nhất (nông nhất), nên đường đi lặp tới nút đó không bao giờ tốt hơn về độ sâu; thêm nút lặp vào đuôi FIFO không cải thiện thứ tự duyệt mà gây lặp vô hạn. [[OPT:1]], [[OPT:2]], [[OPT:3]] đều sai."
   },
   {
     id: "c1_011",
@@ -202,7 +202,7 @@ window.QUIZ_DATA.chuong1 = [
       "Xóa toàn bộ cây tìm kiếm hiện tại và khởi động lại từ gốc $S$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 28, 40 và 66 nêu rõ: với UCS và $A^*$, nếu nút lặp có giá thành tốt hơn (tức $g_{mới} < g_{cũ}$, kéo theo $f_{mới} < f_{cũ}$), nó sẽ thay thế nút cũ trong danh sách chờ hoặc được đưa lại vào danh sách nếu đã đóng. B sai vì có thể làm mất tính tối ưu nếu heuristic không nhất quán hoặc chưa xét hết cạnh; C thuộc DFS; D sai."
+    explanation: "Slide trang 28, 40 và 66 nêu rõ: với UCS và $A^*$, nếu nút lặp có giá thành tốt hơn (tức $g_{mới} < g_{cũ}$, kéo theo $f_{mới} < f_{cũ}$), nó sẽ thay thế nút cũ trong danh sách chờ hoặc được đưa lại vào danh sách nếu đã đóng. [[OPT:1]] sai vì có thể làm mất tính tối ưu nếu heuristic không nhất quán hoặc chưa xét hết cạnh; [[OPT:2]] thuộc DFS; [[OPT:3]] sai."
   },
   {
     id: "c1_013",
@@ -219,7 +219,7 @@ window.QUIZ_DATA.chuong1 = [
       "Luôn mở rộng ít nút hơn BFS trong trường hợp xấu nhất"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 33: DFS không đầy đủ khi độ sâu vô hạn, không tối ưu, độ phức tạp thời gian $O(b^m)$ (rất lớn nếu $m > d$, nên D sai) và độ phức tạp bộ nhớ $O(bm)$ (tốt hơn nhiều so với BFS)."
+    explanation: "Slide trang 33: DFS không đầy đủ khi độ sâu vô hạn, không tối ưu, độ phức tạp thời gian $O(b^m)$ (rất lớn nếu $m > d$, nên [[OPT:3]] sai) và độ phức tạp bộ nhớ $O(bm)$ (tốt hơn nhiều so với BFS)."
   },
   {
     id: "c1_014",
@@ -270,7 +270,7 @@ window.QUIZ_DATA.chuong1 = [
       "Vì IDS tính giá trị $f(n) = g(n) + h(n)$ như $A^*$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 38 & 40: IDS xử lý nút lặp bằng cách cho phép đưa lại vào tập biên để đảm bảo tính tối ưu (và đầy đủ) của thuật toán, tránh việc một nhánh sâu chạm tới nút trước làm chặn mất đường đi nông hơn qua nút đó. B, C, D sai về cấu trúc và cơ chế của IDS."
+    explanation: "Slide trang 38 & 40: IDS xử lý nút lặp bằng cách cho phép đưa lại vào tập biên để đảm bảo tính tối ưu (và đầy đủ) của thuật toán, tránh việc một nhánh sâu chạm tới nút trước làm chặn mất đường đi nông hơn qua nút đó. [[OPT:1]], [[OPT:2]], [[OPT:3]] sai về cấu trúc và cơ chế của IDS."
   },
   {
     id: "c1_017",
@@ -287,7 +287,7 @@ window.QUIZ_DATA.chuong1 = [
       "Không cần kiểm tra sự trùng nhau giữa nút lá của hai cây"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 41–42 nêu rõ: tìm kiếm hai hướng duy trì một cây từ gốc $S$ (dùng $P(x)$) và một cây từ đích $G$ (dùng $D(x)$), kết thúc khi có lá của hai cây trùng nhau; bắt buộc dùng BFS (không dùng DFS), độ phức tạp là $O(b^{d/2})$. Phương án D sai vì bước kiểm tra giao nhau của hai tập biên là cốt lõi của thuật toán."
+    explanation: "Slide trang 41–42 nêu rõ: tìm kiếm hai hướng duy trì một cây từ gốc $S$ (dùng $P(x)$) và một cây từ đích $G$ (dùng $D(x)$), kết thúc khi có lá của hai cây trùng nhau; bắt buộc dùng BFS (không dùng DFS), độ phức tạp là $O(b^{d/2})$. Phương án [[OPT:3]] sai vì bước kiểm tra giao nhau của hai tập biên là cốt lõi của thuật toán."
   },
   {
     id: "c1_018",
@@ -304,7 +304,7 @@ window.QUIZ_DATA.chuong1 = [
       "$f(n) = g(n) - h(n)$, ưu tiên nút càng xa đích càng tốt"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 48: Tìm kiếm tham lam mở rộng nút có ước lượng đường đi tới đích nhỏ nhất trước với $f(n) = h(n)$. $f(n)=g(n)$ là UCS; $f(n)=g(n)+h(n)$ là $A^*$; D không tồn tại."
+    explanation: "Slide trang 48: Tìm kiếm tham lam mở rộng nút có ước lượng đường đi tới đích nhỏ nhất trước với $f(n) = h(n)$. $f(n)=g(n)$ là UCS; $f(n)=g(n)+h(n)$ là $A^*$; [[OPT:3]] không tồn tại."
   },
   {
     id: "c1_019",
@@ -321,7 +321,7 @@ window.QUIZ_DATA.chuong1 = [
       "Bắt buộc phải biết trước chi phí tối ưu thực tế $h^*(n)$ mới chạy được"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 52: Tìm kiếm tham lam có Đầy đủ: Không, Tối ưu: Không, Thời gian trường hợp xấu nhất $O(b^m)$, Bộ nhớ $O(b^m)$. Phương án D sai vì $h(n)$ chỉ là hàm ước lượng heuristic, không cần biết $h^*(n)$."
+    explanation: "Slide trang 52: Tìm kiếm tham lam có Đầy đủ: Không, Tối ưu: Không, Thời gian trường hợp xấu nhất $O(b^m)$, Bộ nhớ $O(b^m)$. Phương án [[OPT:3]] sai vì $h(n)$ chỉ là hàm ước lượng heuristic, không cần biết $h^*(n)$."
   },
   {
     id: "c1_020",
@@ -355,7 +355,7 @@ window.QUIZ_DATA.chuong1 = [
       "Với mọi cung $(n, m)$, $h(n) + c(n, m) \\le h(m)$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 60 (và Câu 1a trong tất cả các đề thi D23): hàm heuristic chấp nhận được thỏa mãn $h(n) \\le h^*(n)$ với mọi nút $n$ (không ước lượng quá cao chi phí thực tế nhỏ nhất tới đích, và $h(G)=0$). B ngược dấu; C vô nghĩa; D viết sai bất đẳng thức tam giác."
+    explanation: "Slide trang 60 (và Câu 1a trong tất cả các đề thi D23): hàm heuristic chấp nhận được thỏa mãn $h(n) \\le h^*(n)$ với mọi nút $n$ (không ước lượng quá cao chi phí thực tế nhỏ nhất tới đích, và $h(G)=0$). [[OPT:1]] ngược dấu; [[OPT:2]] vô nghĩa; [[OPT:3]] viết sai bất đẳng thức tam giác."
   },
   {
     id: "c1_022",
@@ -372,7 +372,7 @@ window.QUIZ_DATA.chuong1 = [
       "$A^*$ vẫn luôn tìm được lời giải tối ưu nhưng tốn bộ nhớ gấp đôi"
     ],
     correctAnswers: [0],
-    explanation: "Định lý tối ưu của $A^*$ đòi hỏi $h(n)$ phải chấp nhận được. Nếu $h(n) > h^*(n)$ tại một nút trên đường đi tối ưu, $f(n)$ có thể bị thổi phồng cao hơn chi phí của một đường đi không tối ưu khác dẫn tới đích, khiến $A^*$ dừng sớm ở nghiệm kém tối ưu. B sai vì trên đồ thị hữu hạn có kiểm soát nút lặp, $A^*$ vẫn dừng; C, D sai."
+    explanation: "Định lý tối ưu của $A^*$ đòi hỏi $h(n)$ phải chấp nhận được. Nếu $h(n) > h^*(n)$ tại một nút trên đường đi tối ưu, $f(n)$ có thể bị thổi phồng cao hơn chi phí của một đường đi không tối ưu khác dẫn tới đích, khiến $A^*$ dừng sớm ở nghiệm kém tối ưu. [[OPT:1]] sai vì trên đồ thị hữu hạn có kiểm soát nút lặp, $A^*$ vẫn dừng; [[OPT:2]], [[OPT:3]] sai."
   },
   {
     id: "c1_023",
@@ -406,7 +406,7 @@ window.QUIZ_DATA.chuong1 = [
       "Tính tối ưu của thuật toán được gọi là $\\beta$-tối ưu: giá thành lời giải tìm được không vượt quá $\\beta$ so với giá thành lời giải tối ưu"
     ],
     correctAnswers: [0, 1, 3],
-    explanation: "Slide trang 63–65: $IDA^*$ khắc phục bộ nhớ lớn của $A^*$ bằng DFS giới hạn ngưỡng $f(n) \\le i$ và tăng $i$ thêm bước nhảy $\\beta$ mỗi vòng; bộ nhớ tuyến tính; $\\beta$-tối ưu. Phương án C SAI vì độ phức tạp thời gian của $IDA^*$ lớn hơn $A^*$ do phải duyệt lặp lại các nút nông qua các ngưỡng."
+    explanation: "Slide trang 63–65: $IDA^*$ khắc phục bộ nhớ lớn của $A^*$ bằng DFS giới hạn ngưỡng $f(n) \\le i$ và tăng $i$ thêm bước nhảy $\\beta$ mỗi vòng; bộ nhớ tuyến tính; $\\beta$-tối ưu. Phương án [[OPT:2]] SAI vì độ phức tạp thời gian của $IDA^*$ lớn hơn $A^*$ do phải duyệt lặp lại các nút nông qua các ngưỡng."
   },
   {
     id: "c1_025",
@@ -491,7 +491,7 @@ window.QUIZ_DATA.chuong1 = [
       "Chấp nhận cả trạng thái xấu hơn với xác suất tăng dần theo thời gian"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 73, 78, 81: Hill Climbing là tìm kiếm cục bộ, chỉ quan tâm trạng thái đích (không lưu đường đi), không tốn bộ nhớ nhưng dễ bị mắc kẹt ở cực trị địa phương (local optimum). D sai vì đó là mô tả sai về Tôi thép."
+    explanation: "Slide trang 73, 78, 81: Hill Climbing là tìm kiếm cục bộ, chỉ quan tâm trạng thái đích (không lưu đường đi), không tốn bộ nhớ nhưng dễ bị mắc kẹt ở cực trị địa phương (local optimum). [[OPT:3]] sai vì đó là mô tả sai về Tôi thép."
   },
   {
     id: "c1_030",
@@ -527,7 +527,7 @@ window.QUIZ_DATA.chuong1 = [
       "$S, B, C, A$"
     ],
     correctAnswers: [0],
-    explanation: "Theo slide trang 23: Bước 1 mở rộng $S$ đưa $A_S, B_S, C_S, E_S$ vào hàng đợi FIFO $O$. Các bước 2, 3, 4 lần lượt lấy từ đầu hàng đợi ra $A_S, B_S, C_S$. Phương án B là thứ tự của DFS ($S, A, D, E, G$)."
+    explanation: "Theo slide trang 23: Bước 1 mở rộng $S$ đưa $A_S, B_S, C_S, E_S$ vào hàng đợi FIFO $O$. Các bước 2, 3, 4 lần lượt lấy từ đầu hàng đợi ra $A_S, B_S, C_S$. Phương án [[OPT:1]] là thứ tự của DFS ($S, A, D, E, G$)."
   },
   {
     id: "c1_032",
@@ -635,7 +635,7 @@ window.QUIZ_DATA.chuong1 = [
       "DFS tìm ra đường đi tối ưu có chi phí $11$ tới $G_2$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "DFS từ $S$ đẩy $[A, B]$ -> mở $A$ đẩy $[C, D, B]$ -> mở $C$ đẩy $[E, F, D, B]$ -> mở $E$ đẩy $[G_1, F, D, B]$ -> mở $G_1$ là đích. Vì vậy đường đi là $S\\to A\\to C\\to E\\to G_1$ (độ sâu 4, chi phí $3+4+1+6=14$), các nút $B, D, F$ vẫn nằm trong ngăn xếp chưa được mở rộng. D sai vì đó là kết quả của UCS."
+    explanation: "DFS từ $S$ đẩy $[A, B]$ -> mở $A$ đẩy $[C, D, B]$ -> mở $C$ đẩy $[E, F, D, B]$ -> mở $E$ đẩy $[G_1, F, D, B]$ -> mở $G_1$ là đích. Vì vậy đường đi là $S\\to A\\to C\\to E\\to G_1$ (độ sâu 4, chi phí $3+4+1+6=14$), các nút $B, D, F$ vẫn nằm trong ngăn xếp chưa được mở rộng. [[OPT:3]] sai vì đó là kết quả của UCS."
   },
   {
     id: "c1_038",
@@ -743,7 +743,7 @@ window.QUIZ_DATA.chuong1 = [
       "Thuật toán dừng ngay tại ngưỡng $i = 6$ vì tìm thấy đích qua $A \\to D \\to F \\to G$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Theo giả mã IDA* (slide trang 64): $i$ bắt đầu từ $0$, tăng lần lượt $0 \\to 2 \\to 4 \\to 6 \\to 8$. Với $i=0, 2, 4$: từ $S$ chỉ có $f(A)=6, f(B)=7 > i$ nên không thêm con nào. Với $i=6$: thêm được $A(6)$, từ $A$ chỉ có $D(9) > 6$ nên dừng vòng $i=6$. Với $i=8$: duyệt được $A(6)$ (không mở $D$ qua $A$ vì $f=9>8$), quay sang $B(7) \\to D(8) \\to C(8) \\to E(8) \\to G(8)$ -> tìm thấy đích $G$ chi phí $8$! Do đó D sai."
+    explanation: "Theo giả mã IDA* (slide trang 64): $i$ bắt đầu từ $0$, tăng lần lượt $0 \\to 2 \\to 4 \\to 6 \\to 8$. Với $i=0, 2, 4$: từ $S$ chỉ có $f(A)=6, f(B)=7 > i$ nên không thêm con nào. Với $i=6$: thêm được $A(6)$, từ $A$ chỉ có $D(9) > 6$ nên dừng vòng $i=6$. Với $i=8$: duyệt được $A(6)$ (không mở $D$ qua $A$ vì $f=9>8$), quay sang $B(7) \\to D(8) \\to C(8) \\to E(8) \\to G(8)$ -> tìm thấy đích $G$ chi phí $8$! Do đó [[OPT:3]] sai."
   },
   {
     id: "c1_044",
@@ -851,7 +851,7 @@ window.QUIZ_DATA.chuong1 = [
       "Đường đi do $A^*$ tìm được là $S \\to B \\to C \\to G$ với tổng chi phí $9$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Kiểm tra: $h^*(D)=1, h^*(C)=4, h^*(B)=5, h^*(A)=6, h^*(S)=8$, mọi $h(n) \\le h^*(n)$ nên $h$ chấp nhận được. Mở $S$: $A(2+5=7), B(4+4=8)$. Mở $A(7)$: $C(5+3=8), D(7+1=8)$. Cả $B, C, D$ cùng có $f=8$, mở theo chữ cái: mở $B(8)$ thấy $C$ qua $B$ có $g=5$ bằng $g(C)$ cũ nên không đổi; mở $C(8)$ sinh $G(9+0=9)$; mở $D(8)$ cập nhật $G(8+0=8 < 9)$; mở $G(8)$ -> đường đi tối ưu là $S\\to A\\to D\\to G$ (chi phí $8$), nên D sai."
+    explanation: "Kiểm tra: $h^*(D)=1, h^*(C)=4, h^*(B)=5, h^*(A)=6, h^*(S)=8$, mọi $h(n) \\le h^*(n)$ nên $h$ chấp nhận được. Mở $S$: $A(2+5=7), B(4+4=8)$. Mở $A(7)$: $C(5+3=8), D(7+1=8)$. Cả $B, C, D$ cùng có $f=8$, mở theo chữ cái: mở $B(8)$ thấy $C$ qua $B$ có $g=5$ bằng $g(C)$ cũ nên không đổi; mở $C(8)$ sinh $G(9+0=9)$; mở $D(8)$ cập nhật $G(8+0=8 < 9)$; mở $G(8)$ -> đường đi tối ưu là $S\\to A\\to D\\to G$ (chi phí $8$), nên [[OPT:3]] sai."
   },
   {
     id: "c1_050",
@@ -887,7 +887,7 @@ window.QUIZ_DATA.chuong1 = [
       "Nếu tăng $h(A)$ lên thành $7$ thì $h$ vẫn chấp nhận được"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Mở $S$: $A(3+4=7), F(2+4=6)$ -> mở $F(6)$ sinh $B_F(5+3=8)$. Mở $A(7)$ sinh $B_A(4+3=7 < 8)$ nên cập nhật $B$, cùng $E_A(6+3=9)$. Mở $B(7)$ sinh $C(7+1=8), D(7+1=8), E(5+3=8)$. Mở $C(8)$ sinh $G(8+0=8)$; mở $D(8)$ (chi phí $G$ là $9>8$); mở $E(8)$ (chi phí $C$ là $7$ bằng cũ); mở $G(8)$ -> đường đi $S\\to A\\to B\\to C\\to G$, chi phí $8$. D sai vì $h^*(A) = 1+3+1 = 5$, nếu tăng $h(A)=7 > 5$ thì $h$ mất tính chấp nhận được."
+    explanation: "Mở $S$: $A(3+4=7), F(2+4=6)$ -> mở $F(6)$ sinh $B_F(5+3=8)$. Mở $A(7)$ sinh $B_A(4+3=7 < 8)$ nên cập nhật $B$, cùng $E_A(6+3=9)$. Mở $B(7)$ sinh $C(7+1=8), D(7+1=8), E(5+3=8)$. Mở $C(8)$ sinh $G(8+0=8)$; mở $D(8)$ (chi phí $G$ là $9>8$); mở $E(8)$ (chi phí $C$ là $7$ bằng cũ); mở $G(8)$ -> đường đi $S\\to A\\to B\\to C\\to G$, chi phí $8$. [[OPT:3]] sai vì $h^*(A) = 1+3+1 = 5$, nếu tăng $h(A)=7 > 5$ thì $h$ mất tính chấp nhận được."
   },
   {
     id: "c1_052",
@@ -923,7 +923,7 @@ window.QUIZ_DATA.chuong1 = [
       "Giá trị thực tế $h^*(B) = 4$ (theo đường $B\\to E\\to G$), nhỏ hơn $h(B) = 6$"
     ],
     correctAnswers: [0, 1, 3],
-    explanation: "DFS theo thứ tự chữ cái đi sâu vào $S\\to A\\to B\\to C\\to F\\to G$ (tổng chi phí $1+2+4+5+5=17$). Chạy $A^*$: mở $S$ -> $A(1+8=9), B(5+6=11)$; mở $A$ -> cập nhật $B(3+6=9)$, $C(4+7=11)$, $D(5+4=9)$; mở $B(9)$ -> $E(6+2=8)$ (và $C,D$ kém hơn); mở $E(8)$ -> $G(7+0=7)$; mở $G(7)$ -> $S\\to A\\to B\\to E\\to G$ chi phí $7$. Tuy nhiên $h$ KHÔNG chấp nhận được vì $h^*(B)=4 < h(B)=6$, $h^*(A)=6 < 8$, $h^*(E)=1 < 2$, $h^*(S)=7 < 9$, nên C sai."
+    explanation: "DFS theo thứ tự chữ cái đi sâu vào $S\\to A\\to B\\to C\\to F\\to G$ (tổng chi phí $1+2+4+5+5=17$). Chạy $A^*$: mở $S$ -> $A(1+8=9), B(5+6=11)$; mở $A$ -> cập nhật $B(3+6=9)$, $C(4+7=11)$, $D(5+4=9)$; mở $B(9)$ -> $E(6+2=8)$ (và $C,D$ kém hơn); mở $E(8)$ -> $G(7+0=7)$; mở $G(7)$ -> $S\\to A\\to B\\to E\\to G$ chi phí $7$. Tuy nhiên $h$ KHÔNG chấp nhận được vì $h^*(B)=4 < h(B)=6$, $h^*(A)=6 < 8$, $h^*(E)=1 < 2$, $h^*(S)=7 < 9$, nên [[OPT:2]] sai."
   },
   {
     id: "c1_054",
@@ -941,7 +941,7 @@ window.QUIZ_DATA.chuong1 = [
       "Thuật toán mở rộng nút $B$ trước $A$ vì $h(B) = h(A)$ và $c(S, B) > c(S, A)$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Mở $S$: $A(5+6=11), B(6+6=12)$. Chọn $A(11)$ -> sinh $C(6+4=10)$. Lúc này $O=\\{C(10), B(12)\\}$. Chọn $C(10)$ -> sinh $G(11+0=11)$. Chọn $G(11) < B(12)$ -> dừng! Kết quả mở rộng $S, A, C, G$, đường đi $S\\to A\\to C\\to G$, chi phí $11$. Kiểm tra $h^*(S)=11, h^*(A)=6, h^*(B)=8, h^*(C)=5, h^*(D)=6 \\implies h$ chấp nhận được. D sai vì $f(A)=11 < f(B)=12$."
+    explanation: "Mở $S$: $A(5+6=11), B(6+6=12)$. Chọn $A(11)$ -> sinh $C(6+4=10)$. Lúc này $O=\\{C(10), B(12)\\}$. Chọn $C(10)$ -> sinh $G(11+0=11)$. Chọn $G(11) < B(12)$ -> dừng! Kết quả mở rộng $S, A, C, G$, đường đi $S\\to A\\to C\\to G$, chi phí $11$. Kiểm tra $h^*(S)=11, h^*(A)=6, h^*(B)=8, h^*(C)=5, h^*(D)=6 \\implies h$ chấp nhận được. [[OPT:3]] sai vì $f(A)=11 < f(B)=12$."
   },
   {
     id: "c1_055",
@@ -1029,7 +1029,7 @@ window.QUIZ_DATA.chuong1 = [
       "Nếu thay đổi $h(A) = 7$ (khi đó không chấp nhận được), $A^*$ vẫn chọn $A$ trước $B$ và cho ra đường đi $S\\to A\\to B\\to G$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Đường ngắn nhất tới $G$: từ $B$ là $3$; từ $A$ là $A\\to B\\to G = 5$; từ $S$ là $S\\to A\\to B\\to G = 6$. Do đó $h$ chấp nhận được khi $h(S)\\le 6$. Ban đầu $f(A)=1+4=5 < f(B)=4+3=7$, mở $A$ cập nhật $B$ xuống $g=3, f=6$, rồi tới $G$ ($g=6$). Nếu đổi $h(A)=7$ thì $f(A)=1+7=8 > f(B)=7$, khi đó $A^*$ sẽ mở $B$ trước rồi mở $G$ ($f=4+3=7 < 8$), trả về đường đi không tối ưu $S\\to B\\to G$ (chi phí $7$), nên D sai!"
+    explanation: "Đường ngắn nhất tới $G$: từ $B$ là $3$; từ $A$ là $A\\to B\\to G = 5$; từ $S$ là $S\\to A\\to B\\to G = 6$. Do đó $h$ chấp nhận được khi $h(S)\\le 6$. Ban đầu $f(A)=1+4=5 < f(B)=4+3=7$, mở $A$ cập nhật $B$ xuống $g=3, f=6$, rồi tới $G$ ($g=6$). Nếu đổi $h(A)=7$ thì $f(A)=1+7=8 > f(B)=7$, khi đó $A^*$ sẽ mở $B$ trước rồi mở $G$ ($f=4+3=7 < 8$), trả về đường đi không tối ưu $S\\to B\\to G$ (chi phí $7$), nên [[OPT:3]] sai!"
   },
   {
     id: "c1_060",
@@ -1047,6 +1047,6 @@ window.QUIZ_DATA.chuong1 = [
       "Hàm $h$ đã cho KHÔNG chấp nhận được vì $h(A) = 3$ lớn hơn $h^*(A) = 5$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Kiểm tra chi phí các đường từ $S$ tới $G$: $S\\to B\\to G = 6$; $S\\to A\\to C\\to G = 7$; $S\\to A\\to D\\to G = 7$. Vậy $h^*(S)=6, h^*(A)=5, h^*(B)=1, h^*(C)=3, h^*(D)=1, h^*(G)=0 \\implies h(n) \\le h^*(n)$ mọi nút (chấp nhận được, D sai vì $3 < 5$). Greedy mở $S \\to B(h=1) \\to G(0)$ đạt $6$. $A^*$ mở $S$: $A(5), B(6)$ -> mở $A(5)$: $C(4+3=7), D(6+1=7)$ -> mở $B(6)$: $G(6+0=6)$ -> mở $G(6)$ đạt $6$."
+    explanation: "Kiểm tra chi phí các đường từ $S$ tới $G$: $S\\to B\\to G = 6$; $S\\to A\\to C\\to G = 7$; $S\\to A\\to D\\to G = 7$. Vậy $h^*(S)=6, h^*(A)=5, h^*(B)=1, h^*(C)=3, h^*(D)=1, h^*(G)=0 \\implies h(n) \\le h^*(n)$ mọi nút (chấp nhận được, [[OPT:3]] sai vì $3 < 5$). Greedy mở $S \\to B(h=1) \\to G(0)$ đạt $6$. $A^*$ mở $S$: $A(5), B(6)$ -> mở $A(5)$: $C(4+3=7), D(6+1=7)$ -> mở $B(6)$: $G(6+0=6)$ -> mở $G(6)$ đạt $6$."
   }
 ];

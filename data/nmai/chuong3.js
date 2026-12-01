@@ -15,7 +15,7 @@ window.QUIZ_DATA.chuong3 = [
       "Logic cổ điển không thể biểu diễn các biến kiểu Boolean (Đúng/Sai)"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide `3_Prob Inference` trang 4–5 nêu 5 yếu tố làm tri thức không rõ ràng: yếu tố ngẫu nhiên, lý thuyết không rõ ràng, thiếu thông tin thực tế, các yếu tố quá lớn/phức tạp, và sai số thiết bị đo; trong khi logic cổ điển đòi hỏi tri thức chắc chắn và không mâu thuẫn. Phương án D sai vì logic cổ điển chuyên dùng giá trị Đúng/Sai."
+    explanation: "Slide `3_Prob Inference` trang 4–5 nêu 5 yếu tố làm tri thức không rõ ràng: yếu tố ngẫu nhiên, lý thuyết không rõ ràng, thiếu thông tin thực tế, các yếu tố quá lớn/phức tạp, và sai số thiết bị đo; trong khi logic cổ điển đòi hỏi tri thức chắc chắn và không mâu thuẫn. Phương án [[OPT:3]] sai vì logic cổ điển chuyên dùng giá trị Đúng/Sai."
   },
   {
     id: "c3_002",
@@ -32,7 +32,7 @@ window.QUIZ_DATA.chuong3 = [
       "Logic mờ luôn đòi hỏi đồ thị có hướng không chu trình (DAG)"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 6 & 8: Logic đa trị dùng nhiều giá trị ngoài đúng/sai; Logic mờ cho phép biểu thức mang mức độ đúng trong $[0, 1]$; Suy diễn xác suất gán số đo niềm tin theo lý thuyết xác suất cho sự kiện/công thức. D sai vì DAG thuộc Mạng Bayes."
+    explanation: "Slide trang 6 & 8: Logic đa trị dùng nhiều giá trị ngoài đúng/sai; Logic mờ cho phép biểu thức mang mức độ đúng trong $[0, 1]$; Suy diễn xác suất gán số đo niềm tin theo lý thuyết xác suất cho sự kiện/công thức. [[OPT:3]] sai vì DAG thuộc Mạng Bayes."
   },
   {
     id: "c3_003",
@@ -49,7 +49,7 @@ window.QUIZ_DATA.chuong3 = [
       "$P(A) = P(A \\wedge B) - P(A \\wedge \\neg B)$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 11 liệt kê 3 tiên đề ($0\\le P(A=a)\\le 1$; $P(\\text{True})=1, P(\\text{False})=0$; $P(A\\vee B) = P(A)+P(B)-P(A\\wedge B)$) và tính chất $P(A) = P(A\\wedge B) + P(A\\wedge \\neg B)$ (nên D sai dấu trừ)."
+    explanation: "Slide trang 11 liệt kê 3 tiên đề ($0\\le P(A=a)\\le 1$; $P(\\text{True})=1, P(\\text{False})=0$; $P(A\\vee B) = P(A)+P(B)-P(A\\wedge B)$) và tính chất $P(A) = P(A\\wedge B) + P(A\\wedge \\neg B)$ (nên [[OPT:3]] sai dấu trừ)."
   },
   {
     id: "c3_004",
@@ -83,7 +83,7 @@ window.QUIZ_DATA.chuong3 = [
       "$P(A \\mid B) = 1 - P(B \\mid A)$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 14 & 16: $P(A \\mid B) = \\frac{P(A, B)}{P(B)}$, suy ra $P(A, B) = P(A\\mid B)P(B)$. B chỉ đúng khi $A, B$ độc lập; C và D sai công thức xác suất điều kiện."
+    explanation: "Slide trang 14 & 16: $P(A \\mid B) = \\frac{P(A, B)}{P(B)}$, suy ra $P(A, B) = P(A\\mid B)P(B)$. [[OPT:1]] chỉ đúng khi $A, B$ độc lập; [[OPT:2]] và [[OPT:3]] sai công thức xác suất điều kiện."
   },
   {
     id: "c3_006",
@@ -100,7 +100,7 @@ window.QUIZ_DATA.chuong3 = [
       "$P(A, B, C, D) = P(A \\mid B, C, D) + P(B \\mid C, D) + P(C \\mid D) + P(D)$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 16: Quy tắc chuỗi $P(A, B, C, D) = P(A \\mid B, C, D)\\, P(B \\mid C, D)\\, P(C \\mid D)\\, P(D)$. B chỉ đúng khi 4 biến độc lập hoàn toàn; C tạo chu trình sai; D cộng xác suất thay vì nhân."
+    explanation: "Slide trang 16: Quy tắc chuỗi $P(A, B, C, D) = P(A \\mid B, C, D)\\, P(B \\mid C, D)\\, P(C \\mid D)\\, P(D)$. [[OPT:1]] chỉ đúng khi 4 biến độc lập hoàn toàn; [[OPT:2]] tạo chu trình sai; [[OPT:3]] cộng xác suất thay vì nhân."
   },
   {
     id: "c3_007",
@@ -134,7 +134,7 @@ window.QUIZ_DATA.chuong3 = [
       "$P(A \\mid B, C) = \\frac{P(B \\mid C)\\, P(A)}{P(B, C)}$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 23: Theo Bayes, $P(A\\mid B,C) = \\frac{P(B,C\\mid A)P(A)}{P(B,C)}$. Nhờ $B, C$ độc lập có điều kiện khi biết $A$ nên $P(B,C\\mid A) = P(B\\mid A)P(C\\mid A)$. Lưu ý mẫu số $P(B,C)$ có thể tìm bằng chuẩn tắc hóa $P(A\\mid B,C) + P(\\neg A\\mid B,C) = 1$ (không thể bỏ $P(B,C)$ như ở C nếu muốn tính đúng giá trị xác suất)."
+    explanation: "Slide trang 23: Theo Bayes, $P(A\\mid B,C) = \\frac{P(B,C\\mid A)P(A)}{P(B,C)}$. Nhờ $B, C$ độc lập có điều kiện khi biết $A$ nên $P(B,C\\mid A) = P(B\\mid A)P(C\\mid A)$. Lưu ý mẫu số $P(B,C)$ có thể tìm bằng chuẩn tắc hóa $P(A\\mid B,C) + P(\\neg A\\mid B,C) = 1$ (không thể bỏ $P(B,C)$ như ở [[OPT:2]] nếu muốn tính đúng giá trị xác suất)."
   },
   {
     id: "c3_009",
@@ -168,7 +168,7 @@ window.QUIZ_DATA.chuong3 = [
       "Một cây quyết định phân chia dữ liệu theo Information Gain"
     ],
     correctAnswers: [0, 1],
-    explanation: "Slide trang 31: Mạng Bayes gồm (1) đồ thị có hướng, không chu trình (DAG) biểu diễn cấu trúc quan hệ nhân quả/phụ thuộc và (2) bảng xác suất điều kiện (CPT) tại mỗi nút. C sai vì mạng Bayes bắt buộc có hướng và không chu trình; D thuộc Chương 4."
+    explanation: "Slide trang 31: Mạng Bayes gồm (1) đồ thị có hướng, không chu trình (DAG) biểu diễn cấu trúc quan hệ nhân quả/phụ thuộc và (2) bảng xác suất điều kiện (CPT) tại mỗi nút. [[OPT:2]] sai vì mạng Bayes bắt buộc có hướng và không chu trình; [[OPT:3]] thuộc Chương 4."
   },
   {
     id: "c3_011",
@@ -185,7 +185,7 @@ window.QUIZ_DATA.chuong3 = [
       "Mỗi nút $V$ độc lập với nút cha của nó nếu biết giá trị các nút anh em"
     ],
     correctAnswers: [0, 1],
-    explanation: "Slide trang 32 nêu đúng 2 tính chất: (1) Mỗi nút $V$ độc lập với tất cả các nút không phải hậu duệ của $V$ nếu biết giá trị các nút cha của $V$; (2) Mỗi nút độc lập có điều kiện với tất cả các nút khác trên mạng nếu biết tập nút cha, nút con và nút cha của các nút con. C và D đều sai."
+    explanation: "Slide trang 32 nêu đúng 2 tính chất: (1) Mỗi nút $V$ độc lập với tất cả các nút không phải hậu duệ của $V$ nếu biết giá trị các nút cha của $V$; (2) Mỗi nút độc lập có điều kiện với tất cả các nút khác trên mạng nếu biết tập nút cha, nút con và nút cha của các nút con. [[OPT:2]] và [[OPT:3]] đều sai."
   },
   {
     id: "c3_012",
@@ -202,7 +202,7 @@ window.QUIZ_DATA.chuong3 = [
       "$P(X_1 = x_1, \\dots, X_n = x_n) = \\prod_{i=1}^{n} P(\\text{parents}(X_i) \\mid X_i = x_i)$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 35: $P(x_1, \\dots, x_n) = \\prod_{i=1}^n P(X_i = x_i \\mid \\text{parents}(X_i))$. B sai vì cộng thay vì nhân; C sai vì bỏ qua điều kiện phụ thuộc vào cha; D đảo ngược chiều điều kiện."
+    explanation: "Slide trang 35: $P(x_1, \\dots, x_n) = \\prod_{i=1}^n P(X_i = x_i \\mid \\text{parents}(X_i))$. [[OPT:1]] sai vì cộng thay vì nhân; [[OPT:2]] sai vì bỏ qua điều kiện phụ thuộc vào cha; [[OPT:3]] đảo ngược chiều điều kiện."
   },
   {
     id: "c3_013",
@@ -219,7 +219,7 @@ window.QUIZ_DATA.chuong3 = [
       "Thứ tự biến không ảnh hưởng gì tới số lượng cung và kích thước bảng xác suất điều kiện của mạng"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 37–42 minh họa bằng ví dụ Báo trộm–Động đất–Chuông–Nam–Việt: thứ tự nhân-quả $(T, Đ, C, N, V)$ chỉ cần 4 cung rất gọn; nếu đảo thứ tự $(N, V, C, T, Đ)$ phải thêm cả cung giữa $N\\to V$, $C\\to Đ$ và $T\\to Đ$ phức tạp hơn nhiều (nên D sai)."
+    explanation: "Slide trang 37–42 minh họa bằng ví dụ Báo trộm–Động đất–Chuông–Nam–Việt: thứ tự nhân-quả $(T, Đ, C, N, V)$ chỉ cần 4 cung rất gọn; nếu đảo thứ tự $(N, V, C, T, Đ)$ phải thêm cả cung giữa $N\\to V$, $C\\to Đ$ và $T\\to Đ$ phức tạp hơn nhiều (nên [[OPT:3]] sai)."
   },
   {
     id: "c3_014",
@@ -339,7 +339,7 @@ window.QUIZ_DATA.chuong3 = [
       "Trong khi lấy mẫu, phải sinh giá trị của các nút lá trước rồi mới sinh ngược lên các nút gốc"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 69–72: Lấy mẫu đi từ cha xuống con (cha trước, con sau) theo CPT; khi ước lượng $P(E_1\\mid E_2)$, lấy $N_s / N_c$ với $N_c$ là số mẫu khớp bằng chứng $E_2$ và $N_s$ là số mẫu khớp cả $E_1, E_2$. Phương án D ngược thứ tự topo nên sai."
+    explanation: "Slide trang 69–72: Lấy mẫu đi từ cha xuống con (cha trước, con sau) theo CPT; khi ước lượng $P(E_1\\mid E_2)$, lấy $N_s / N_c$ với $N_c$ là số mẫu khớp bằng chứng $E_2$ và $N_s$ là số mẫu khớp cả $E_1, E_2$. Phương án [[OPT:3]] ngược thứ tự topo nên sai."
   },
   {
     id: "c3_021",
@@ -373,7 +373,7 @@ window.QUIZ_DATA.chuong3 = [
       "$P(F, C) = P(F)\\, P(C)$ (hai triệu chứng luôn độc lập không điều kiện kể cả khi chưa biết $V$)"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Cấu trúc mạng là $V \\to F$, $V \\to C$, $V \\to R$. Nhờ tính độc lập có điều kiện khi biết $V$, xác suất đồng thời tách tích theo (A), xác suất biên của $C$ tính theo công thức xác suất toàn phần (B), và suy diễn chẩn đoán $P(V\\mid C)$ dùng Bayes (C). Phương án D SAI vì $F$ và $C$ chỉ độc lập *có điều kiện khi biết $V$*, còn khi chưa biết $V$ thì $F\\leftarrow V\\to C$ không bị phong tỏa nên chúng phụ thuộc nhau!"
+    explanation: "Cấu trúc mạng là $V \\to F$, $V \\to C$, $V \\to R$. Nhờ tính độc lập có điều kiện khi biết $V$, xác suất đồng thời tách tích theo ([[OPT:0]]), xác suất biên của $C$ tính theo công thức xác suất toàn phần ([[OPT:1]]), và suy diễn chẩn đoán $P(V\\mid C)$ dùng Bayes ([[OPT:2]]). Phương án [[OPT:3]] SAI vì $F$ và $C$ chỉ độc lập *có điều kiện khi biết $V$*, còn khi chưa biết $V$ thì $F\\leftarrow V\\to C$ không bị phong tỏa nên chúng phụ thuộc nhau!"
   },
   {
     id: "c3_023",
@@ -407,7 +407,7 @@ window.QUIZ_DATA.chuong3 = [
       "Mọi đường đi có độ dài lớn hơn 2 đều tự động bị phong tỏa"
     ],
     correctAnswers: [0, 1],
-    explanation: "Theo Quy tắc 1, 2, 3 (slide trang 47–49): một đường đi bị phong tỏa bởi $E$ nếu (1) có nút không xung đột thuộc $E$, hoặc (2) có nút xung đột mà cả bản thân nó lẫn mọi hậu duệ của nó đều không thuộc $E$. Ngược lại, nếu nút xung đột thuộc $E$ (hoặc có hậu duệ thuộc $E$), nó *mở khóa* đường đi (C sai)."
+    explanation: "Theo Quy tắc 1, 2, 3 (slide trang 47–49): một đường đi bị phong tỏa bởi $E$ nếu (1) có nút không xung đột thuộc $E$, hoặc (2) có nút xung đột mà cả bản thân nó lẫn mọi hậu duệ của nó đều không thuộc $E$. Ngược lại, nếu nút xung đột thuộc $E$ (hoặc có hậu duệ thuộc $E$), nó *mở khóa* đường đi ([[OPT:2]] sai)."
   },
   {
     id: "c3_025",
@@ -425,7 +425,7 @@ window.QUIZ_DATA.chuong3 = [
       "Khi đã biết $B$, $D$ và $A$ vẫn phụ thuộc nhau"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Xét mạng $H\\to B\\leftarrow A$, $A\\to C$, $B\\to D$: (A) đúng vì không có chu trình vô hướng (Polytree); (B) đúng vì $B$ là nút xung đột chưa được quan sát; (C) đúng vì $D$ là hậu duệ của nút xung đột $B$, biết $D$ mở đường $H\\to B\\leftarrow A$ theo Quy tắc 3; (D) SAI vì biết cha $B$ của $D$ sẽ phong tỏa mọi đường từ $D$ tới các nút không phải hậu duệ của $D$ (như $A, H, C$)."
+    explanation: "Xét mạng $H\\to B\\leftarrow A$, $A\\to C$, $B\\to D$: ([[OPT:0]]) đúng vì không có chu trình vô hướng (Polytree); ([[OPT:1]]) đúng vì $B$ là nút xung đột chưa được quan sát; ([[OPT:2]]) đúng vì $D$ là hậu duệ của nút xung đột $B$, biết $D$ mở đường $H\\to B\\leftarrow A$ theo Quy tắc 3; ([[OPT:3]]) SAI vì biết cha $B$ của $D$ sẽ phong tỏa mọi đường từ $D$ tới các nút không phải hậu duệ của $D$ (như $A, H, C$)."
   },
   // --- EXERCISE QUESTIONS (25: c3_026 .. c3_050) ---
   {
@@ -477,7 +477,7 @@ window.QUIZ_DATA.chuong3 = [
       "$\\approx 0.791$ (tức $79.1\\%$)"
     ],
     correctAnswers: [0],
-    explanation: "Ta có $P(A, B) = 0.98 \\times 0.008 = 0.00784$; $P(A, \\neg B) = 0.03 \\times 0.992 = 0.02976$. Tổng $P(A) = 0.00784 + 0.02976 = 0.0376$. Chuẩn hóa: $P(B\\mid A) = \\frac{0.00784}{0.0376} \\approx 0.2085$ ($20.9\\%$). B nhầm $P(B\\mid A)$ với $P(A\\mid B)$; C quên chia cho $P(A)$."
+    explanation: "Ta có $P(A, B) = 0.98 \\times 0.008 = 0.00784$; $P(A, \\neg B) = 0.03 \\times 0.992 = 0.02976$. Tổng $P(A) = 0.00784 + 0.02976 = 0.0376$. Chuẩn hóa: $P(B\\mid A) = \\frac{0.00784}{0.0376} \\approx 0.2085$ ($20.9\\%$). [[OPT:1]] nhầm $P(B\\mid A)$ với $P(A\\mid B)$; [[OPT:2]] quên chia cho $P(A)$."
   },
   {
     id: "c3_029",
@@ -494,7 +494,7 @@ window.QUIZ_DATA.chuong3 = [
       "$2^{-4}$"
     ],
     correctAnswers: [0],
-    explanation: "Áp dụng Bayes: $P(BG \\mid VD, TM) = \\frac{P(VD\\mid BG) P(TM\\mid BG) P(BG)}{P(VD, TM)} = \\frac{2^{-3}\\cdot 2^{-1}\\cdot 10^{-7}}{2^{-10}\\cdot 2^{-6}} = \\frac{2^{-4}\\cdot 10^{-7}}{2^{-16}} = 2^{12}\\cdot 10^{-7} = 4096 \\times 10^{-7} = 4.096 \\times 10^{-4}$. Đáp án B là $P(BG \\mid VD)$ khi chưa có $TM$."
+    explanation: "Áp dụng Bayes: $P(BG \\mid VD, TM) = \\frac{P(VD\\mid BG) P(TM\\mid BG) P(BG)}{P(VD, TM)} = \\frac{2^{-3}\\cdot 2^{-1}\\cdot 10^{-7}}{2^{-10}\\cdot 2^{-6}} = \\frac{2^{-4}\\cdot 10^{-7}}{2^{-16}} = 2^{12}\\cdot 10^{-7} = 4096 \\times 10^{-7} = 4.096 \\times 10^{-4}$. Đáp án [[OPT:1]] là $P(BG \\mid VD)$ khi chưa có $TM$."
   },
   {
     id: "c3_030",
@@ -566,7 +566,7 @@ window.QUIZ_DATA.chuong3 = [
       "$P(A = T \\mid B = T) = 0.50$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Kiểm tra: (A) $P(\\neg H)\\,P(\\neg A)\\,P(\\neg B\\mid \\neg H,\\neg A)\\,P(\\neg C\\mid \\neg A)\\,P(\\neg D\\mid \\neg B) = 0.8 \\times 0.5 \\times (1-0.7) \\times (1-0.3) \\times (1-0.5) = 0.8\\times 0.5\\times 0.3\\times 0.7\\times 0.5 = 0.042$. (B) $P(B=T) = 0.8\\cdot 0.5\\cdot 0.7 + 0.8\\cdot 0.5\\cdot 0.2 + 0.2\\cdot 0.5\\cdot 0.1 + 0.2\\cdot 0.5\\cdot 0.5 = 0.28 + 0.08 + 0.01 + 0.05 = 0.42$. (C) $P(H=T, B=T) = 0.01 + 0.05 = 0.06 \\implies P(H=T\\mid B=T) = 0.06/0.42 \\approx 0.143$. (D) Sai vì $P(A=T, B=T) = 0.08+0.05 = 0.13 \\implies P(A=T\\mid B=T) = 0.13/0.42 \\approx 0.310$."
+    explanation: "Kiểm tra: ([[OPT:0]]) $P(\\neg H)\\,P(\\neg A)\\,P(\\neg B\\mid \\neg H,\\neg A)\\,P(\\neg C\\mid \\neg A)\\,P(\\neg D\\mid \\neg B) = 0.8 \\times 0.5 \\times (1-0.7) \\times (1-0.3) \\times (1-0.5) = 0.8\\times 0.5\\times 0.3\\times 0.7\\times 0.5 = 0.042$. ([[OPT:1]]) $P(B=T) = 0.8\\cdot 0.5\\cdot 0.7 + 0.8\\cdot 0.5\\cdot 0.2 + 0.2\\cdot 0.5\\cdot 0.1 + 0.2\\cdot 0.5\\cdot 0.5 = 0.28 + 0.08 + 0.01 + 0.05 = 0.42$. ([[OPT:2]]) $P(H=T, B=T) = 0.01 + 0.05 = 0.06 \\implies P(H=T\\mid B=T) = 0.06/0.42 \\approx 0.143$. ([[OPT:3]]) Sai vì $P(A=T, B=T) = 0.08+0.05 = 0.13 \\implies P(A=T\\mid B=T) = 0.13/0.42 \\approx 0.310$."
   },
   {
     id: "c3_034",
@@ -584,7 +584,7 @@ window.QUIZ_DATA.chuong3 = [
       "$\\frac{0.14}{0.23} \\approx 0.6087$"
     ],
     correctAnswers: [0],
-    explanation: "$P(B, C) = P(C\\mid B)P(B) = 0.3 \\times 0.3 = 0.09$. $P(\\neg B, C) = P(C\\mid \\neg B)P(\\neg B) = 0.2 \\times 0.7 = 0.14$. Do đó $P(C) = 0.09 + 0.14 = 0.23$, và $P(B\\mid C) = \\frac{0.09}{0.23} \\approx 0.3913$. Đáp án D là $P(\\neg B\\mid C)$."
+    explanation: "$P(B, C) = P(C\\mid B)P(B) = 0.3 \\times 0.3 = 0.09$. $P(\\neg B, C) = P(C\\mid \\neg B)P(\\neg B) = 0.2 \\times 0.7 = 0.14$. Do đó $P(C) = 0.09 + 0.14 = 0.23$, và $P(B\\mid C) = \\frac{0.09}{0.23} \\approx 0.3913$. Đáp án [[OPT:3]] là $P(\\neg B\\mid C)$."
   },
   {
     id: "c3_035",
@@ -619,7 +619,7 @@ window.QUIZ_DATA.chuong3 = [
       "$0.65$"
     ],
     correctAnswers: [0],
-    explanation: "Theo slide trang 71–72: $P(E_1 \\mid E_2) \\approx \\frac{N_s}{N_c} = \\frac{42}{120} = 0.35$. Phương án B nhầm với xác suất đồng thời $P(R, T, \\neg S) \\approx \\frac{42}{1000}$."
+    explanation: "Theo slide trang 71–72: $P(E_1 \\mid E_2) \\approx \\frac{N_s}{N_c} = \\frac{42}{120} = 0.35$. Phương án [[OPT:1]] nhầm với xác suất đồng thời $P(R, T, \\neg S) \\approx \\frac{42}{1000}$."
   },
   {
     id: "c3_037",
@@ -672,7 +672,7 @@ window.QUIZ_DATA.chuong3 = [
       "$P(N \\mid G) = 0.90$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "(A) $P(N, G, I, \\neg K) = 0.1 \\times 0.9 \\times 0.8 \\times (1 - 0.7) = 0.0216$. (B) $P(G) = 0.9\\times 0.1 + 0.3\\times 0.9 = 0.09 + 0.27 = 0.36$. (C) $P(N\\mid G) = \\frac{0.09}{0.36} = 0.25$ (25%). Phương án D nhầm $P(N\\mid G)$ với $P(G\\mid N)$."
+    explanation: "([[OPT:0]]) $P(N, G, I, \\neg K) = 0.1 \\times 0.9 \\times 0.8 \\times (1 - 0.7) = 0.0216$. ([[OPT:1]]) $P(G) = 0.9\\times 0.1 + 0.3\\times 0.9 = 0.09 + 0.27 = 0.36$. ([[OPT:2]]) $P(N\\mid G) = \\frac{0.09}{0.36} = 0.25$ (25%). Phương án [[OPT:3]] nhầm $P(N\\mid G)$ với $P(G\\mid N)$."
   },
   {
     id: "c3_040",
@@ -707,7 +707,7 @@ window.QUIZ_DATA.chuong3 = [
       "Xác suất $P(B = T \\mid F, F) = 0.1$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Đọc kỹ đề bài (rất hay gài bẫy đảo giữa $T$ và $F$!): $P(H=F)=0.7$, $P(A=F)=0.4$, $P(B=F\\mid F,F)=0.1$ (tức $P(B=T\\mid F,F)=0.9$, nên D sai!), $P(C=F\\mid A=F)=0.2$ (nên $P(C=T\\mid A=F)=0.8$), $P(D=F\\mid B=F)=0.3$. Suy ra $P(F,F,F,F,F) = 0.7\\times 0.4\\times 0.1\\times 0.2\\times 0.3 = 0.00168$. Và $P(C=T) = 0.7\\times 0.6 + 0.8\\times 0.4 = 0.42 + 0.32 = 0.74 \\implies P(A=F\\mid C=T) = \\frac{0.32}{0.74} \\approx 0.4324$."
+    explanation: "Đọc kỹ đề bài (rất hay gài bẫy đảo giữa $T$ và $F$!): $P(H=F)=0.7$, $P(A=F)=0.4$, $P(B=F\\mid F,F)=0.1$ (tức $P(B=T\\mid F,F)=0.9$, nên [[OPT:3]] sai!), $P(C=F\\mid A=F)=0.2$ (nên $P(C=T\\mid A=F)=0.8$), $P(D=F\\mid B=F)=0.3$. Suy ra $P(F,F,F,F,F) = 0.7\\times 0.4\\times 0.1\\times 0.2\\times 0.3 = 0.00168$. Và $P(C=T) = 0.7\\times 0.6 + 0.8\\times 0.4 = 0.42 + 0.32 = 0.74 \\implies P(A=F\\mid C=T) = \\frac{0.32}{0.74} \\approx 0.4324$."
   },
   {
     id: "c3_042",
@@ -831,7 +831,7 @@ window.QUIZ_DATA.chuong3 = [
       "Xác suất một người vừa ăn rau sống vừa đau bụng nhưng không bị bệnh là $0.6 \\times 0.6 \\times 0.1 = 0.36$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "(A) $R$ ảnh hưởng $B$, $B$ gây ra $Đ$ và $C$. (B) $P(B) = 0.4\\times 0.6 + 0.1\\times 0.4 = 0.24 + 0.04 = 0.28$. (C) $P(Đ) = 0.8\\times 0.28 + 0.1\\times 0.72 = 0.224 + 0.072 = 0.296 \\implies P(B\\mid Đ) = \\frac{0.224}{0.296} \\approx 0.7568$. (D) Sai vì $0.6 \\times 0.6 \\times 0.1 = 0.036$, không phải $0.36$."
+    explanation: "([[OPT:0]]) $R$ ảnh hưởng $B$, $B$ gây ra $Đ$ và $C$. ([[OPT:1]]) $P(B) = 0.4\\times 0.6 + 0.1\\times 0.4 = 0.24 + 0.04 = 0.28$. ([[OPT:2]]) $P(Đ) = 0.8\\times 0.28 + 0.1\\times 0.72 = 0.224 + 0.072 = 0.296 \\implies P(B\\mid Đ) = \\frac{0.224}{0.296} \\approx 0.7568$. ([[OPT:3]]) Sai vì $0.6 \\times 0.6 \\times 0.1 = 0.036$, không phải $0.36$."
   },
   {
     id: "c3_049",
@@ -867,6 +867,6 @@ window.QUIZ_DATA.chuong3 = [
       "Khi chưa biết nút nào ($E = \\emptyset$), $A$ và $B$ phụ thuộc nhau"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Kiểm tra: (A) đúng định nghĩa Polytree; (B) giữa $D$ và $E$ có đường $D\\leftarrow C\\to E$ (bị phong tỏa bởi $C \\in E$) và đường $D\\to F\\leftarrow E$ (bị phong tỏa bởi nút xung đột $F \\notin E$), nên $D \\perp E \\mid C$; (C) khi biết thêm $F$, nút xung đột $F$ mở đường $D\\to F\\leftarrow E$ nên $D$ và $E$ phụ thuộc; (D) SAI vì $C$ (và hậu duệ $D, E, F$) đều chưa biết nên $A$ và $B$ độc lập không điều kiện."
+    explanation: "Kiểm tra: ([[OPT:0]]) đúng định nghĩa Polytree; ([[OPT:1]]) giữa $D$ và $E$ có đường $D\\leftarrow C\\to E$ (bị phong tỏa bởi $C \\in E$) và đường $D\\to F\\leftarrow E$ (bị phong tỏa bởi nút xung đột $F \\notin E$), nên $D \\perp E \\mid C$; ([[OPT:2]]) khi biết thêm $F$, nút xung đột $F$ mở đường $D\\to F\\leftarrow E$ nên $D$ và $E$ phụ thuộc; ([[OPT:3]]) SAI vì $C$ (và hậu duệ $D, E, F$) đều chưa biết nên $A$ và $B$ độc lập không điều kiện."
   }
 ];

@@ -32,7 +32,7 @@ window.QUIZ_DATA.chuong4 = [
       "**Học tăng cường (Reinforcement learning)**: luôn yêu cầu bộ dữ liệu có sẵn đầy đủ nhãn phân loại cho mọi trạng thái"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 16–21: Học có giám sát gồm Phân loại (rời rạc) và Hồi quy (liên tục); Học không giám sát gồm Luật kết hợp và Phân cụm; Học bán giám sát chỉ có một phần dữ liệu có nhãn. Phương án D sai vì Học tăng cường không có cặp đầu vào/ra trực tiếp mà học qua giá trị thưởng (reward) cho chuỗi hành động."
+    explanation: "Slide trang 16–21: Học có giám sát gồm Phân loại (rời rạc) và Hồi quy (liên tục); Học không giám sát gồm Luật kết hợp và Phân cụm; Học bán giám sát chỉ có một phần dữ liệu có nhãn. Phương án [[OPT:3]] sai vì Học tăng cường không có cặp đầu vào/ra trực tiếp mà học qua giá trị thưởng (reward) cho chuỗi hành động."
   },
   {
     id: "c4_003",
@@ -84,7 +84,7 @@ window.QUIZ_DATA.chuong4 = [
       "Tự động quay lui (backtracking) để thử lại mọi cây có thể nhằm tìm cây tối ưu toàn cục"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 31–33 & 43: ID3 tìm kiếm tham lam top-down (không quay lui, nên D sai), tại mỗi nút chọn thuộc tính có IG lớn nhất chưa xuất hiện ở tổ tiên, nên mỗi thuộc tính xuất hiện tối đa 1 lần trên một đường đi từ gốc đến lá."
+    explanation: "Slide trang 31–33 & 43: ID3 tìm kiếm tham lam top-down (không quay lui, nên [[OPT:3]] sai), tại mỗi nút chọn thuộc tính có IG lớn nhất chưa xuất hiện ở tổ tiên, nên mỗi thuộc tính xuất hiện tối đa 1 lần trên một đường đi từ gốc đến lá."
   },
   {
     id: "c4_006",
@@ -169,7 +169,7 @@ window.QUIZ_DATA.chuong4 = [
       "Overfitting xảy ra khi cây quá nông và lỗi trên tập huấn luyện lẫn tập kiểm tra đều rất cao"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 43–47: (A) đúng định nghĩa Overfitting; (B) đúng cơ chế tỉa cây trên tập kiểm tra; (C) đúng khuynh hướng của ID3. Còn (D) mô tả hiện tượng **Underfitting** (chưa học đủ), không phải Overfitting."
+    explanation: "Slide trang 43–47: ([[OPT:0]]) đúng định nghĩa Overfitting; ([[OPT:1]]) đúng cơ chế tỉa cây trên tập kiểm tra; ([[OPT:2]]) đúng khuynh hướng của ID3. Còn ([[OPT:3]]) mô tả hiện tượng **Underfitting** (chưa học đủ), không phải Overfitting."
   },
   {
     id: "c4_011",
@@ -186,7 +186,7 @@ window.QUIZ_DATA.chuong4 = [
       "Loại bỏ hoàn toàn khái niệm Entropy và chuyển sang dùng khoảng cách Manhattan"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 48–51 trình bày các cải tiến của C4.5 gồm: tỉa luật (trang 48), rời rạc hóa thuộc tính liên tục bằng ngưỡng trung bình của cặp kề nhau khác nhãn (trang 49–50), và dùng độ đo Gain Ratio để tránh thiên vị thuộc tính quá nhiều giá trị (trang 51). D sai."
+    explanation: "Slide trang 48–51 trình bày các cải tiến của C4.5 gồm: tỉa luật (trang 48), rời rạc hóa thuộc tính liên tục bằng ngưỡng trung bình của cặp kề nhau khác nhãn (trang 49–50), và dùng độ đo Gain Ratio để tránh thiên vị thuộc tính quá nhiều giá trị (trang 51). [[OPT:3]] sai."
   },
   {
     id: "c4_012",
@@ -220,7 +220,7 @@ window.QUIZ_DATA.chuong4 = [
       "$h_{\\text{MAP}} = \\arg\\max_{h \\in H} P(D)$"
     ],
     correctAnswers: [0],
-    explanation: "Slide trang 53: $h_{\\text{MAP}} = \\arg\\max_{h \\in H} \\frac{P(D\\mid h)P(h)}{P(D)}$. Do $P(D)$ là hằng số giống nhau với mọi giả thiết $h \\in H$ nên có thể bỏ qua mẫu số $P(D)$ khi tìm $\\arg\\max$. Phương án B là Maximum Likelihood (ML), bỏ qua $P(h)$."
+    explanation: "Slide trang 53: $h_{\\text{MAP}} = \\arg\\max_{h \\in H} \\frac{P(D\\mid h)P(h)}{P(D)}$. Do $P(D)$ là hằng số giống nhau với mọi giả thiết $h \\in H$ nên có thể bỏ qua mẫu số $P(D)$ khi tìm $\\arg\\max$. Phương án [[OPT:1]] là Maximum Likelihood (ML), bỏ qua $P(h)$."
   },
   {
     id: "c4_014",
@@ -322,7 +322,7 @@ window.QUIZ_DATA.chuong4 = [
       "Thường chọn $k > 1$ để tăng độ ổn định khi phân loại hoặc dự đoán"
     ],
     correctAnswers: [0, 1, 3],
-    explanation: "Slide trang 68: Chọn $k=1$ nhạy cảm với nhiễu/outlier hoặc nhãn sai; nên chọn $k>1$, và với bài toán 2 lớp thường chọn $k$ lẻ để tránh hòa. C sai vì nếu $k=N$, mọi điểm mới đều bị dự đoán theo lớp đa số của toàn tập dữ liệu (underfitting nặng)."
+    explanation: "Slide trang 68: Chọn $k=1$ nhạy cảm với nhiễu/outlier hoặc nhãn sai; nên chọn $k>1$, và với bài toán 2 lớp thường chọn $k$ lẻ để tránh hòa. [[OPT:2]] sai vì nếu $k=N$, mọi điểm mới đều bị dự đoán theo lớp đa số của toàn tập dữ liệu (underfitting nặng)."
   },
   {
     id: "c4_020",
@@ -373,7 +373,7 @@ window.QUIZ_DATA.chuong4 = [
       "Bỏ qua mẫu số chung $P(z)$ khi so sánh các lớp"
     ],
     correctAnswers: [0],
-    explanation: "Xem Câu 4.6 & 4.7 trong `Ngân hàng TTNT`: bảng có cột `TT` (số thứ tự) và `Tên` (`Hoa, Lan, Xuân...` đều khác nhau). Đây là các cột định danh cá thể, không phải thuộc tính tổng quát hóa (nếu đưa `Tên = Cường` vào Naive Bayes thì $P(\\text{Tên}=\\text{Cường}\\mid +) = 0$!). Còn B, C, D là các bước làm ĐÚNG của Naive Bayes."
+    explanation: "Xem Câu 4.6 & 4.7 trong `Ngân hàng TTNT`: bảng có cột `TT` (số thứ tự) và `Tên` (`Hoa, Lan, Xuân...` đều khác nhau). Đây là các cột định danh cá thể, không phải thuộc tính tổng quát hóa (nếu đưa `Tên = Cường` vào Naive Bayes thì $P(\\text{Tên}=\\text{Cường}\\mid +) = 0$!). Còn [[OPT:1]], [[OPT:2]], [[OPT:3]] là các bước làm ĐÚNG của Naive Bayes."
   },
   {
     id: "c4_023",
@@ -390,7 +390,7 @@ window.QUIZ_DATA.chuong4 = [
       "k-NN có giai đoạn huấn luyện chậm nhất vì phải tìm khoảng cách giữa mọi cặp điểm trước"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "k-NN là lazy learning nên huấn luyện chỉ lưu trữ, dự đoán mới tính khoảng cách tới $N$ mẫu (D sai). Ngược lại, ID3 và Naive Bayes là eager learning: học mô hình (cây / bảng xác suất) trong lúc huấn luyện, và suy đoán rất nhanh trên mẫu mới."
+    explanation: "k-NN là lazy learning nên huấn luyện chỉ lưu trữ, dự đoán mới tính khoảng cách tới $N$ mẫu ([[OPT:3]] sai). Ngược lại, ID3 và Naive Bayes là eager learning: học mô hình (cây / bảng xác suất) trong lúc huấn luyện, và suy đoán rất nhanh trên mẫu mới."
   },
   {
     id: "c4_024",
@@ -424,7 +424,7 @@ window.QUIZ_DATA.chuong4 = [
       "Lấy trung bình cộng của tất cả các giá trị trong cột làm ngưỡng duy nhất bất kể nhãn"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 49–50 mô tả chính xác 3 bước A, B, C: sắp xếp tăng dần, chỉ cần xét điểm giữa tại nơi đổi nhãn (vì ngưỡng tối ưu luôn nằm ở biên đổi nhãn), rồi chọn ngưỡng $c$ tối đa hóa $IG$."
+    explanation: "Slide trang 49–50 mô tả chính xác 3 bước [[OPT:0]], [[OPT:1]], [[OPT:2]]: sắp xếp tăng dần, chỉ cần xét điểm giữa tại nơi đổi nhãn (vì ngưỡng tối ưu luôn nằm ở biên đổi nhãn), rồi chọn ngưỡng $c$ tối đa hóa $IG$."
   },
   // --- EXERCISE QUESTIONS (25: c4_026 .. c4_050) ---
   {
@@ -442,7 +442,7 @@ window.QUIZ_DATA.chuong4 = [
       "$IG(S, \\text{Gió}) > 0.5$ vì nhánh `Mạnh` có Entropy bằng $1.0$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Slide trang 39: $|S_{\\text{yếu}}| = 8$, $|S_{\\text{mạnh}}| = 6$. Vì $S_{\\text{mạnh}} = [3+,3-]$ cân bằng nên Entropy $=1.0$. $S_{\\text{yếu}}=[6+,2-]$ có Entropy $\\approx 0.811$. Suy ra $IG(S, \\text{Gió}) \\approx 0.048$ (rất nhỏ, nên D sai)."
+    explanation: "Slide trang 39: $|S_{\\text{yếu}}| = 8$, $|S_{\\text{mạnh}}| = 6$. Vì $S_{\\text{mạnh}} = [3+,3-]$ cân bằng nên Entropy $=1.0$. $S_{\\text{yếu}}=[6+,2-]$ có Entropy $\\approx 0.811$. Suy ra $IG(S, \\text{Gió}) \\approx 0.048$ (rất nhỏ, nên [[OPT:3]] sai)."
   },
   {
     id: "c4_027",
@@ -564,7 +564,7 @@ window.QUIZ_DATA.chuong4 = [
       "$\\approx 5.088$"
     ],
     correctAnswers: [0],
-    explanation: "Theo slide trang 51: $\\text{GainRatio}(S, A) = \\frac{IG(S, A)}{\\text{SplitInformation}(S, A)} = \\frac{0.306}{1.557} \\approx 0.1965 \\approx 0.197$. B sai do nhân thay vì chia; D đảo ngược phân số."
+    explanation: "Theo slide trang 51: $\\text{GainRatio}(S, A) = \\frac{IG(S, A)}{\\text{SplitInformation}(S, A)} = \\frac{0.306}{1.557} \\approx 0.1965 \\approx 0.197$. [[OPT:1]] sai do nhân thay vì chia; [[OPT:3]] đảo ngược phân số."
   },
   {
     id: "c4_034",
@@ -598,7 +598,7 @@ window.QUIZ_DATA.chuong4 = [
       "Kết luận nhãn phân loại của mẫu mới là **Có**"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Cả 3 tính toán ở A, B, C đều chính xác! So sánh: $\\text{Score}(\\text{Không}) \\approx 0.0476 > \\text{Score}(\\text{Có}) \\approx 0.0268$, nên kết luận phân loại là **Không** (D sai)."
+    explanation: "Cả 3 tính toán ở [[OPT:0]], [[OPT:1]], [[OPT:2]] đều chính xác! So sánh: $\\text{Score}(\\text{Không}) \\approx 0.0476 > \\text{Score}(\\text{Có}) \\approx 0.0268$, nên kết luận phân loại là **Không** ([[OPT:3]] sai)."
   },
   {
     id: "c4_036",
@@ -632,7 +632,7 @@ window.QUIZ_DATA.chuong4 = [
       "Trong ID3, **Giá cả** được chọn làm nút gốc vì `Rẻ` có nhiều mẫu `+` hơn"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Kiểm tra: $S=[4+, 2-] \\implies H(S)\\approx 0.9183$. `Lượng khách`: Nhiều $[2+,1-]$, Ít $[2+,1-] \\implies IG=0$. `Món ăn`: Ngon $[3+,1-]$, Dở $[1+,1-] \\implies IG\\approx 0.0441$. `Giá cả`: Rẻ $[3+,1-]$, Đắt $[1+,1-] \\implies IG\\approx 0.0441$. Vì `Món ăn` và `Giá cả` bằng nhau và `Món ăn` nằm bên trái `Giá cả`, ID3 chọn **Món ăn** làm nút gốc (D sai)."
+    explanation: "Kiểm tra: $S=[4+, 2-] \\implies H(S)\\approx 0.9183$. `Lượng khách`: Nhiều $[2+,1-]$, Ít $[2+,1-] \\implies IG=0$. `Món ăn`: Ngon $[3+,1-]$, Dở $[1+,1-] \\implies IG\\approx 0.0441$. `Giá cả`: Rẻ $[3+,1-]$, Đắt $[1+,1-] \\implies IG\\approx 0.0441$. Vì `Món ăn` và `Giá cả` bằng nhau và `Món ăn` nằm bên trái `Giá cả`, ID3 chọn **Món ăn** làm nút gốc ([[OPT:3]] sai)."
   },
   {
     id: "c4_038",
@@ -649,7 +649,7 @@ window.QUIZ_DATA.chuong4 = [
       "Tại nhánh con `Thời tiết = Nắng`, ta chọn **Độ ẩm** vì `Cao` có 3 mẫu $+$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Tại gốc ($H(S)\\approx 0.954$): `Thời tiết` có $IG \\approx 0.467$ lớn nhất nên làm gốc. Nhánh `Mưa` thuần `-`. Nhánh `Nắng` ($[5+,1-]$) nếu tách theo **Nhiệt độ** thì `Mát` là $[5+,0-]$ ($H=0$), `Nóng` là $[0+,1-]$ ($H=0$) $\\implies IG$ đạt cực đại bằng toàn bộ $H(S_{\\text{Nắng}})$; còn nếu tách theo `Độ ẩm` thì `TB` vẫn còn lẫn $[2+,1-]$ nên $IG$ nhỏ hơn (D sai)."
+    explanation: "Tại gốc ($H(S)\\approx 0.954$): `Thời tiết` có $IG \\approx 0.467$ lớn nhất nên làm gốc. Nhánh `Mưa` thuần `-`. Nhánh `Nắng` ($[5+,1-]$) nếu tách theo **Nhiệt độ** thì `Mát` là $[5+,0-]$ ($H=0$), `Nóng` là $[0+,1-]$ ($H=0$) $\\implies IG$ đạt cực đại bằng toàn bộ $H(S_{\\text{Nắng}})$; còn nếu tách theo `Độ ẩm` thì `TB` vẫn còn lẫn $[2+,1-]$ nên $IG$ nhỏ hơn ([[OPT:3]] sai)."
   },
   {
     id: "c4_039",
@@ -700,7 +700,7 @@ window.QUIZ_DATA.chuong4 = [
       "Theo quy tắc chọn từ trái sang phải, ID3 chọn **$X_1$** làm nút gốc"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "$IG(S, X_3) \\approx 0.549$ vượt trội so với $IG(S, X_1) = IG(S, X_2) \\approx 0.049$ nên $X_3$ là nút gốc (D sai vì chỉ áp dụng trái-phải khi các thuộc tính *hòa* nhau). Trong Naive Bayes, lớp $+$ cho $0.12$, còn lớp $-$ có $P(X_3=1\\mid -)=0$ nên tích bằng $0 < 0.12 \\implies$ dự đoán **$+$**."
+    explanation: "$IG(S, X_3) \\approx 0.549$ vượt trội so với $IG(S, X_1) = IG(S, X_2) \\approx 0.049$ nên $X_3$ là nút gốc ([[OPT:3]] sai vì chỉ áp dụng trái-phải khi các thuộc tính *hòa* nhau). Trong Naive Bayes, lớp $+$ cho $0.12$, còn lớp $-$ có $P(X_3=1\\mid -)=0$ nên tích bằng $0 < 0.12 \\implies$ dự đoán **$+$**."
   },
   {
     id: "c4_042",
@@ -805,7 +805,7 @@ window.QUIZ_DATA.chuong4 = [
       "Khi dùng **k-NN** với $k = 3$, cả 3 láng giềng gần nhất đều mang nhãn $+$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Kiểm tra k-NN tới $(0,1,1)$: Mẫu 1 $(0,0,1) \\to d=1 (-)$; Mẫu 3 $(1,1,1) \\to d=1 (+)$; Mẫu 5 $(0,1,0) \\to d=1 (-)$; các mẫu 2, 4 có $d=\\sqrt{2}$, mẫu 6 có $d=\\sqrt{3}$. Với $k=3$, có 2 phiếu $-$ và 1 phiếu $+$ nên nhãn là **$-$** (D sai). Kiểm tra ID3: $A=0\\;[1+,2-], A=1\\;[2+,1-] \\implies IG\\approx 0.0817$; $B=0\\;[2+,2-], B=1\\;[1+,1-] \\implies IG=0$; $C=1\\;[2+,1-], C=0\\;[1+,2-] \\implies IG\\approx 0.0817$. Do $A$ và $C$ hòa nhau, theo bảng chữ cái chọn **$A$**."
+    explanation: "Kiểm tra k-NN tới $(0,1,1)$: Mẫu 1 $(0,0,1) \\to d=1 (-)$; Mẫu 3 $(1,1,1) \\to d=1 (+)$; Mẫu 5 $(0,1,0) \\to d=1 (-)$; các mẫu 2, 4 có $d=\\sqrt{2}$, mẫu 6 có $d=\\sqrt{3}$. Với $k=3$, có 2 phiếu $-$ và 1 phiếu $+$ nên nhãn là **$-$** ([[OPT:3]] sai). Kiểm tra ID3: $A=0\\;[1+,2-], A=1\\;[2+,1-] \\implies IG\\approx 0.0817$; $B=0\\;[2+,2-], B=1\\;[1+,1-] \\implies IG=0$; $C=1\\;[2+,1-], C=0\\;[1+,2-] \\implies IG\\approx 0.0817$. Do $A$ và $C$ hòa nhau, theo bảng chữ cái chọn **$A$**."
   },
   {
     id: "c4_048",
@@ -840,7 +840,7 @@ window.QUIZ_DATA.chuong4 = [
       "Với $k = 1$, điểm gần nhất với $Q$ là $P_3$"
     ],
     correctAnswers: [0, 1, 2],
-    explanation: "Từ $Q(3,2)$: tới $P_1(1,1)$ có $\\Delta=(2,1) \\implies d_E=\\sqrt{5}, d_M=3$; tới $P_2(2,2)$ có $\\Delta=(1,0) \\implies d_E=1, d_M=1$; tới $P_3(5,5)$ có $\\Delta=(2,3) \\implies d_E=\\sqrt{13}, d_M=5$; tới $P_4(6,4)$ có $\\Delta=(3,2) \\implies d_E=\\sqrt{13}, d_M=5$. Với $k=1$ chọn $P_2 (+)$ (D sai); với $k=3$ có 2 điểm $+$ ($P_2, P_1$) và 1 điểm $-$ $\\implies$ nhãn **$+$**."
+    explanation: "Từ $Q(3,2)$: tới $P_1(1,1)$ có $\\Delta=(2,1) \\implies d_E=\\sqrt{5}, d_M=3$; tới $P_2(2,2)$ có $\\Delta=(1,0) \\implies d_E=1, d_M=1$; tới $P_3(5,5)$ có $\\Delta=(2,3) \\implies d_E=\\sqrt{13}, d_M=5$; tới $P_4(6,4)$ có $\\Delta=(3,2) \\implies d_E=\\sqrt{13}, d_M=5$. Với $k=1$ chọn $P_2 (+)$ ([[OPT:3]] sai); với $k=3$ có 2 điểm $+$ ($P_2, P_1$) và 1 điểm $-$ $\\implies$ nhãn **$+$**."
   },
   {
     id: "c4_050",
